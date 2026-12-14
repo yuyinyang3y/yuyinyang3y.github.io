@@ -117,7 +117,7 @@ button, a { touch-action: manipulation; }
 .chat-header strong { display: block; font-size: 14px; line-height: 1.4; }
 .chat-header small, .chat-info { font-size: 12px; color: var(--muted); }
 .chat-thread { display: flex; flex-direction: column; gap: 13px; min-height: 106px; padding: 19px 0 12px; }
-.bubble { width: fit-content; max-width: 90%; border-radius: 3px 13px 13px; background: #eaf0f6; color: var(--ink); padding: 11px 15px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble { width: fit-content; max-width: 90%; border-radius: 3px 13px 13px; background: #eaf0f6; color: var(--ink); padding: 11px 15px; font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bubble.outgoing { align-self: flex-end; border-radius: 13px 3px 13px 13px; background: var(--tint); }
 .chat-composer { display: grid; grid-template-columns: 42px minmax(0,1fr) auto; align-items: end; gap: 10px; padding: 12px 0 3px; border-top: 1px solid var(--line); }
 .visitor-avatar { position: relative; display: grid; place-items: center; width: 42px; height: 42px; background: transparent; border: 1px dashed #ac93a5; border-radius: 50%; color: var(--accent); }
@@ -251,7 +251,7 @@ body { background-color:var(--paper); background-image:var(--tooth); }
   gap: clamp(22px, 3.75vw, 54px); align-items: center;
   padding: clamp(22px, 3vw, 38px) clamp(14px, 1.7vw, 25px);
 }
-.research-group > h3 { margin: 0 0 13px; color: var(--ink); font: italic 400 clamp(27px,2.5vw,37px)/1.16 var(--serif); letter-spacing: -.025em; }
+.research-group > h3 { margin: 0 0 13px; color: var(--ink); font: italic 400 clamp(27px, 2.5vw, 37px)/1.16 var(--serif); letter-spacing: -.025em; }
 .research-group + .research-group { margin-top: clamp(35px,4vw,58px); }
 .research-image { position: relative; width: min(100%,510px); }
 .conference-ribbon {
@@ -269,19 +269,19 @@ body { background-color:var(--paper); background-image:var(--tooth); }
 .pub-figure img { display: block; width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
 .pub-details { min-width: 0; }
 .illustrated-pub .pub-title {
-  font: 500 clamp(22px, 2.05vw, 32px)/1.14 var(--serif); letter-spacing: -.028em;
+  font: 500 1.3rem/1.25 var(--serif); letter-spacing: -.028em;
   color: var(--ink); margin: 0 0 9px;
 }
-.illustrated-pub .authors { color: var(--body); font-size: 13px; line-height: 1.5; }
+.illustrated-pub .authors { color: var(--body); font-size: .9rem; line-height: 1.5; }
 .illustrated-pub .authors b { color: var(--ink); font-weight: 650; }
 .illustrated-pub .equal-author, .illustrated-pub .equal-author b, .illustrated-pub .equal-note { color: #79558b; }
 .equal-author { white-space: nowrap; }
 .equal-author sup { font-size: .8em; line-height: 0; }
 .illustrated-pub .equal-note { margin: -2px 0 8px; font-size: 11px; }
-.illustrated-pub .pub-meta { margin: 5px 0 9px; }
-.illustrated-pub .pub-desc { max-width: 76ch; color: var(--body); line-height: 1.55; font-size: 14px; }
+.illustrated-pub .pub-meta { font-size: .85rem; margin: 5px 0 9px; }
+.illustrated-pub .pub-desc { max-width: 76ch; color: var(--body); line-height: 1.55; font-size: 1rem; }
 .illustrated-pub .pub-links { gap: 8px 21px; margin-top: 11px; }
-.illustrated-pub .pub-links a { text-decoration: underline; text-decoration-color: #c1a9b5; text-underline-offset: 4px; padding: 3px 0; }
+.illustrated-pub .pub-links a { font-size: .75rem; text-decoration: underline; text-decoration-color: #c1a9b5; text-underline-offset: 4px; padding: 3px 0; }
 .experience-tracks {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start; gap: clamp(32px, 6vw, 95px); padding: 3px 0 8px;
@@ -306,8 +306,8 @@ body { background-color:var(--paper); background-image:var(--tooth); }
 .institution-icon.shanghai img { width: 39px; height: auto; }
 .institution-icon.berkeley img { width: 37px; height: 37px; }
 .timeline-event time { display: block; padding: 0; color: var(--accent); font: 500 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .045em; }
-.timeline-event h4 { font: 500 clamp(21px, 1.9vw, 29px)/1.13 var(--serif); color: var(--ink); letter-spacing: -.02em; margin: 7px 0 5px; }
-.timeline-event p { max-width: 45ch; font-size: 14px; line-height: 1.58; margin: 0 0 3px; color: var(--body); }
+.timeline-event h4 { font: 500 1.2rem/1.25 var(--serif); color: var(--ink); letter-spacing: -.02em; margin: 7px 0 5px; }
+.timeline-event p { max-width: 45ch; font-size: 1rem; line-height: 1.58; margin: 0 0 3px; color: var(--body); }
 .timeline-event .experience-link { display: inline-block; margin-top: 4px; }
 .timeline-line, .timeline-arrow { position: absolute; left: 0; width: 66px; overflow: visible; pointer-events: none; }
 .timeline-line { top: 9px; height: 100%; }
@@ -318,7 +318,7 @@ body { background-color:var(--paper); background-image:var(--tooth); }
 @media(max-width:760px){
   .illustrated-pub { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 23px 13px; }
   .pub-figure { width: min(100%, 510px); }
-  .illustrated-pub .pub-title { font-size: 24px; }
+  .illustrated-pub .pub-title { font-size: 1.2rem; }
   .experience-tracks { grid-template-columns: minmax(0,1fr); gap: 32px; padding-bottom: 10px; }
   .timeline .timeline-event { padding-left: 62px; }
   .institution-entry { grid-template-columns: 40px minmax(0,1fr); gap: 10px; }
@@ -353,7 +353,7 @@ body { background-color:var(--paper); background-image:var(--tooth); }
 .film-entry { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) clamp(86px,9vw,130px); align-items: center; gap: 12px; padding: 12px 0 15px; border: 0; border-bottom: 1px solid #e1d8df; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
 .film-entry:hover .film-title, .film-entry:focus-visible .film-title { color: #79558b; }
 .film-copy time { display: block; color: var(--accent); font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .055em; }
-.film-title { display: block; margin-top: 4px; font: 400 clamp(20px,1.85vw,29px)/1.17 var(--serif); }
+.film-title { display: block; margin-top: 4px; font: 400 1.2rem/1.25 var(--serif); }
 .film-thumb { position: relative; overflow: hidden; display: grid; place-items: center; border-radius: 3px; aspect-ratio: 16/10; background: #e7dfe4; }
 .film-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film-entry[data-film="year-2025"] .film-thumb { width: clamp(68px,5.9vw,81px); aspect-ratio: 711/964; justify-self: end; }
@@ -365,13 +365,67 @@ body { background-color:var(--paper); background-image:var(--tooth); }
 #film-viewer { width: min(900px,94vw); max-width: 96vw; max-height: 94vh; max-height: 94dvh; padding: 12px 16px 16px; overflow: auto; border: 1px solid #bdaec0; border-radius: 6px; background: var(--paper); color: var(--ink); }
 #film-viewer::backdrop { background: rgba(29,34,53,.72); }
 .film-viewer-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
-.film-viewer-bar h3 { margin: 0; font: 400 clamp(22px,2.3vw,32px)/1.2 var(--serif); }
+.film-viewer-bar h3 { margin: 0; font: 400 1.2rem/1.25 var(--serif); }
 .film-close { width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font-size: 28px; cursor: pointer; }
 #life-player { display: block; width: 100%; height: min(66vh,65vw); max-height: 70dvh; min-height: 150px; background: #181725; border-radius: 3px; object-fit: contain; }
 @media (max-width:760px){
   .film-entry { grid-template-columns:minmax(0,1fr) clamp(90px,23vw,128px); }
   #life-player { height: min(65vh,108vw); }
 }
+
+
+.news {
+  background: var(--ink-rule) left top / 100% 5px no-repeat;
+  padding: clamp(26px, 3vw, 45px) 0 clamp(18px, 2.5vw, 38px);
+}
+.news > h2 {
+  display: flex; align-items: baseline; gap: .35em;
+  margin: 0 0 clamp(15px, 2vw, 27px);
+  font: 400 clamp(36px, 3.65vw, 54px)/1.05 var(--serif); letter-spacing: -.055em;
+}
+.news-slashes { color: var(--accent); font-size: .78em; letter-spacing: -.11em; }
+.news-year {
+  display: grid; grid-template-columns: clamp(68px, 10vw, 152px) minmax(0, 1fr);
+  column-gap: clamp(15px, 2vw, 30px); align-items: baseline;
+}
+.news-year + .news-year {
+  border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px;
+}
+.news-year h3 { margin: 0; color: var(--deep); font: italic 400 1.125rem/1.35 var(--serif); }
+.news-year ul { margin: 0; padding: 0; list-style: none; }
+.news-year li {
+  display: grid; grid-template-columns: 3.8em .85em minmax(0,1fr);
+  column-gap: clamp(8px, 1vw, 15px); align-items: baseline;
+  padding: 7px 0; font: 400 1rem/1.5 var(--serif);
+}
+.news-year time { color: var(--muted); font-size: .75rem; font-style: italic; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.news-year li::before { content: "—"; color: #ad99ac; grid-area: 1 / 2; }
+.news-year time { grid-area: 1 / 1; }
+.news-year p { grid-area: 1 / 3; max-width: 86ch; margin: 0; }
+.news-year a { color: var(--deep); text-decoration: underline; text-decoration-color: #c9b5c5; text-underline-offset: 3px; }
+.news-year a:hover, .news-year a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+@media (max-width: 700px) {
+  .news-year { display: block; }
+  .news-year h3 { margin: 0 0 4px; }
+  .news-year li { grid-template-columns: 3.05em .7em minmax(0,1fr); gap: 6px; padding: 7px 0; }
+}
+
+.simulation-volume, .photo-gesture {
+  position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none;
+}
+.simulation-volume {
+  /* Fade to transparency so the underlying page colour and paper grain continue through every edge. */
+  --floor-sides:linear-gradient(to right,transparent,rgba(0,0,0,.15) 4%,rgba(0,0,0,.76) 12%,black 22%,black 78%,rgba(0,0,0,.76) 88%,rgba(0,0,0,.15) 96%,transparent);
+  --floor-depth:linear-gradient(to bottom,transparent 8%,rgba(0,0,0,.15) 24%,black 49%,black 73%,rgba(0,0,0,.65) 86%,rgba(0,0,0,.12) 96%,transparent);
+  -webkit-mask-image:var(--floor-sides),var(--floor-depth);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--floor-sides),var(--floor-depth);
+  mask-composite:intersect;
+}
+.workspace-frame .scene-svg { position:relative; z-index:1; }
+.workspace-frame #yam-canvas { z-index:2; }
+.workspace-frame .photo-gesture { z-index:3; }
+.workspace-frame .scene-guide { z-index:4; }
 
 </style>
 <!-- I2RT YAM Standard v1 with linear_4310. Source: https://github.com/i2rt-robotics/i2rt/tree/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/arm/yam/v1
@@ -512,20 +566,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="tiny-links"><a href="https://scholar.google.com/citations?user=0yB_bqEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a><a href="mailto:yuyinyang25@m.fudan.edu.cn">Email ↗</a><a href="#wechat-dialog" class="wechat-contact" aria-haspopup="dialog" aria-controls="wechat-dialog">WeChat <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="scene-col" aria-label="Interactive robot workspace"><div class="workspace-frame" id="workspace-frame" role="group" aria-label="Interactive objects"><div class="scene-guide">Drag the gripper to an object.</div>
-        <svg id="scene" class="scene-svg" viewBox="23 -64 738 530" xmlns="http://www.w3.org/2000/svg" aria-label="Six-axis I2RT YAM Standard with a linear gripper and four carved marble objects: an open marble book, a laptop, a dumbbell and a folded paper airplane">
+        <svg id="simulation-volume" class="simulation-volume" aria-hidden="true" focusable="false" viewBox="23 -64 738 530"></svg>
+        <svg id="scene" class="scene-svg" viewBox="23 -64 738 530" xmlns="http://www.w3.org/2000/svg" aria-label="Six-axis I2RT YAM Standard with a linear gripper and four carved marble objects: an open marble book, a laptop, an instant camera and a folded paper airplane">
 <defs>
   <filter id="quill" x="-.03" y="-.03" width="1.06" height="1.06"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="8" result="tooth"/><feDisplacementMap in="SourceGraphic" in2="tooth" scale=".85"/></filter><filter id="floor-soft" x="-.3" y="-1" width="1.6" height="3"><feGaussianBlur stdDeviation="10"/></filter>
   <filter id="contact-soft" x="-.55" y="-.95" width="2.1" height="2.9"><feGaussianBlur stdDeviation="2.7"/></filter>
-  <filter id="arm-soft" x="-.5" y="-1" width="2" height="3"><feGaussianBlur stdDeviation="6.5"/></filter>
+  <filter id="arm-penumbra" x="-.25" y="-.4" width="1.5" height="1.8"><feGaussianBlur stdDeviation="3.8"/></filter>
+  <filter id="arm-edge" x="-.1" y="-.15" width="1.2" height="1.3"><feGaussianBlur stdDeviation=".83"/></filter>
+  <filter id="prop-penumbra" x="-.4" y="-.65" width="1.8" height="2.3"><feGaussianBlur stdDeviation="3.1"/></filter>
+  <filter id="prop-edge" x="-.22" y="-.4" width="1.44" height="1.8"><feGaussianBlur stdDeviation="1.25"/></filter>
+  <path id="arm-shadow-shape"/>
 </defs>
-<g id="shadows"><path id="arm-shadow" fill="none" stroke="#a59c92" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".105" filter="url(#arm-soft)"/></g>
+<g id="shadows"><g fill="#6f6c6a" aria-hidden="true">
+  <use href="#arm-shadow-shape" opacity=".16" filter="url(#arm-penumbra)"/>
+  <use id="arm-shadow" href="#arm-shadow-shape" opacity=".29" filter="url(#arm-edge)"/>
+</g></g>
 <g id="pads"></g><g id="base"></g><g id="items"></g><g id="robot"></g><g id="held"></g><g id="fingers"></g>
 <g id="grip-handle" role="button" tabindex="0" aria-label="Drag gripper to an object, or press a number from 1 to 4 to select a section."><circle r="23" fill="transparent"/><circle class="handle-ring" r="23"/></g>
         </svg>
-        <canvas id="yam-canvas" aria-hidden="true"></canvas></div>
+        <canvas id="yam-canvas" aria-hidden="true"></canvas><svg id="photo-gesture" class="photo-gesture" aria-hidden="true" focusable="false" viewBox="23 -64 738 530"></svg></div>
         <div class="scene-controls"><button class="joint-toggle" type="button" id="joint-toggle" aria-controls="joint-panel" aria-expanded="false">YAM · Joint controls</button><span class="status" id="status">READY</span><button type="button" class="reset" id="reset" aria-label="Return to home">↺ Reset</button></div><div class="joint-panel" id="joint-panel" role="group" aria-label="YAM joint angles and gripper opening" hidden></div>
       </div>
     </div>
+    <section id="news" class="news" aria-labelledby="news-title">
+  <h2 id="news-title"><span class="news-slashes" aria-hidden="true">//</span> News</h2>
+  <div class="news-year">
+    <h3 id="news-2026">2026</h3>
+    <ul aria-labelledby="news-2026">
+      <li><time datetime="2026-11-23">Nov 23</time><p><a href="https://x2robot.com/en/blog/wall-oss-1"><strong>WALL-OSS-1.0</strong></a> is released, achieving a <strong>55.1% zero-shot success rate across 312 unique tasks</strong>!</p></li>
+      <li><time datetime="2026-09-18">Sep 18</time><p><a href="https://arxiv.org/abs/2609.21514"><strong>Skel-WAM</strong></a> is released, enabling human-to-robot manipulation skill transfer through a unified hand-skeleton interface!</p></li>
+      <li><time datetime="2026-07-06">Jul 06</time><p><a href="https://internrobotics.github.io/internvla-a15.github.io/"><strong>InternVLA-A1.5</strong></a> is released, enabling real-time, future-aware robot manipulation with latent foresight and strong compositional generalization!</p></li>
+      <li><time datetime="2026-02-20">Feb 20</time><p><a href="https://internrobotics.github.io/interndata-a1.github.io/"><strong>InternData-A1</strong></a> is accepted at <strong>CVPR 2026</strong>!</p></li>
+      <li><time datetime="2026-01-05">Jan 05</time><p><a href="https://internrobotics.github.io/internvla-a1.github.io/"><strong>InternVLA-A1</strong></a> is released, unifying semantic understanding, visual foresight, and action generation for robotic manipulation!</p></li>
+    </ul>
+  </div>
+  <div class="news-year">
+    <h3 id="news-2025">2025</h3>
+    <ul aria-labelledby="news-2025">
+      <li><time datetime="2025-11-20">Nov 20</time><p><a href="https://internrobotics.github.io/interndata-a1.github.io/"><strong>InternData-A1</strong></a> is released on arXiv, demonstrating for the first time that <strong>synthetic data alone can match large-scale real-robot pretraining</strong>, with promising zero-shot sim-to-real transfer!</p></li>
+      <li><time datetime="2025-04-10">Apr 10</time><p><a href="https://yuyinyang3y.github.io/PPI/"><strong>PPI</strong></a> is accepted at <strong>RSS 2025 as Oral</strong>, introducing gripper keypose and object pointflow as interfaces for precise and generalizable bimanual manipulation!</p></li>
+    </ul>
+  </div>
+</section>
+
     <div class="content-area"><section id="content" aria-label="Selected section" class="content"></section>
     <noscript><p class="noscript">JavaScript is required for the robot animation. <a href="https://scholar.google.com/citations?user=0yB_bqEAAAAJ&amp;hl=en">Publications on Google Scholar</a> · <a href="mailto:yuyinyang25@m.fudan.edu.cn">Email me</a>.</p></noscript></div>
   </div>
@@ -834,7 +917,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="qr-heading"><h2 id="wechat-title">WeChat</h2><form method="dialog"><button autofocus aria-label="Close WeChat QR code">×</button></form></div>
   <img class="wechat-qr" src="portfolio-assets/photo-af0e10db7d46.jpg" width="888" height="907" alt="Scan this QR code in WeChat to add Evelyn Yang">
   <p class="qr-account">WeChat ID <bdi class="wechat-id">yyy0417_sh</bdi></p></dialog>
-<script defer src="portfolio-assets/portfolio-57a65cd4a5c7.js"></script>
+<script defer src="portfolio-assets/portfolio-bc3d7d4c2052.js"></script>
 
 
 
