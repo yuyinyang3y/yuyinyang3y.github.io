@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research &amp; Publications | Yuyin (Evelyn) Yang</title>
+  <meta name="description" content="Selected works and publications by Yuyin (Evelyn) Yang on robotic manipulation, scalable simulation and embodied AI, with papers, projects and code.">
+  <link rel="canonical" href="https://yuyinyang3y.github.io/research/">
+  <style>
+:root {
+  --paper: #fcfcfd;
+  --ink: #1b304b;
+  --body: #364a61;
+  --muted: #5c6d80;
+  --accent: #925674;
+  --deep: #75405e;
+  --line: #d8dfe7;
+  --tint: #f2edf2;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100%, 1440px); margin: auto; padding: 0 clamp(24px, 5.6vw, 84px); }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; border-bottom: 1px solid var(--line); }
+.wordmark { font: 19px/1.2 var(--serif); letter-spacing: -.035em; }
+.mark { color: var(--accent); font-style: italic; margin-right: 8px; }
+.site-nav, .tiny-links, .pub-links { display: flex; align-items: center; flex-wrap: wrap; }
+.site-nav { gap: clamp(15px, 2.1vw, 31px); }
+.nav-btn, .scholar-link { position: relative; padding: 7px 0; border: 0; background: none; font-size: 13px; color: var(--body); }
+.nav-btn[aria-pressed="true"], .nav-btn:hover, a:hover { color: var(--accent); }
+.nav-btn[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 0 2px; height: 1px; background: currentColor; }
+.canvas { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.4fr); align-items: center; gap: clamp(16px, 2.2vw, 38px); padding: clamp(30px, 4vw, 63px) 0 clamp(30px, 3.6vw, 54px); }
+.identity, .scene-col, .life-overview > section { min-width: 0; }
+.eyebrow, .section-no, .hint, .subhead, .status, .pub-meta { font: 10px/1.5 var(--mono); letter-spacing: .08em; }
+.eyebrow { color: var(--muted); text-transform: uppercase; margin: 0 0 19px; }
+.signal { display: inline-block; width: 6px; height: 6px; margin: 0 9px 1px 0; border-radius: 50%; background: var(--accent); }
+.name-row { display: flex; align-items: center; gap: clamp(17px, 2.1vw, 36px); }
+.identity h1 { flex: 0 0 auto; font: 400 clamp(65px, 7vw, 103px)/.91 var(--serif); letter-spacing: -.072em; margin: 0; }
+.name-ink, .section-head em { font-style: italic; color: var(--accent); }
+.name-period { color: var(--ink); font-style: normal; }
+.portrait-frame { flex: 0 1 clamp(88px, 9vw, 132px); min-width: 0; margin: 4px 0 0; padding: 3px; border: 1px solid #a8afbe; background: white; border-radius: 2px; }
+.portrait-photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; }
+.chinese { color: var(--muted); font-size: 14px; letter-spacing: .2em; margin: 13px 0 18px; }
+.intro-copy { max-width: 405px; color: var(--body); margin: 0 0 17px; font-size: 15px; line-height: 1.74; }
+.intro-copy strong { color: var(--ink); font-weight: 600; }
+.intro-copy a, .tiny-links, .pub-links, .reset { color: var(--accent); }
+.intro-copy a { text-decoration: underline; text-decoration-color: #ccb5c3; text-underline-offset: 3px; }
+.tiny-links, .pub-links { gap: 18px; font-size: 13px; font-weight: 550; }
+.tiny-links a:hover, .pub-links a:hover, .site-footer a:hover, .reset:hover { text-decoration: underline; text-underline-offset: 3px; }
+.scene-col { position: relative; align-self: center; }
+.scene-svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.scene-guide { position: absolute; top: 4%; right: 2.5%; color: var(--muted); font: italic clamp(12px, 1vw, 15px)/1.35 var(--serif); pointer-events: none; }
+.scene-controls { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding-right: 3%; margin-top: -8px; }
+.status { color: var(--muted); display: inline-flex; align-items: center; gap: 7px; font-size: 9px; }
+.status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.reset { background: none; border: none; padding: 6px 0; font-size: 12px; }
+.object { cursor: pointer; outline: none; }
+.object .object-hit { fill: transparent; pointer-events: all; }
+.object .pad { fill: var(--accent); fill-opacity: 0; stroke: var(--accent); stroke-opacity: 0; stroke-width: 1.2; transition: fill-opacity .17s, stroke-opacity .17s; }
+.object:hover .pad, .object:focus-visible .pad, .object.selected .pad, .object.drop-target .pad { fill-opacity: .09; stroke-opacity: .55; }
+.object.drop-target .pad, .object:focus-visible .pad { stroke-width: 2; stroke-opacity: 1; }
+.object-label { fill: var(--ink); font: italic 17px var(--serif); pointer-events: none; paint-order: stroke fill; stroke: #f4f6fa; stroke-width: 2.5px; stroke-linejoin: round; }
+.object:hover .object-label, .object.selected .object-label, .object.drop-target .object-label, .object:focus-visible .object-label { fill: var(--deep); }
+#items, #held, #floor, #table, #shadows, #base { pointer-events: none; }
+#robot, #fingers { pointer-events: visiblePainted; }
+#grip-handle { pointer-events: all; outline: none; }
+#grip-handle, #robot, #fingers { cursor: grab; touch-action: none; }
+.scene-svg.dragging, .scene-svg.dragging #grip-handle, .scene-svg.dragging #robot, .scene-svg.dragging #fingers { cursor: grabbing; }
+.scene-svg[data-busy="true"] #grip-handle, .scene-svg[data-busy="true"] #robot, .scene-svg[data-busy="true"] #fingers { cursor: wait; }
+.handle-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transition: opacity .15s; }
+#grip-handle:hover .handle-ring, #grip-handle:focus-visible .handle-ring, .scene-svg.dragging .handle-ring { opacity: .92; }
+.content-area { min-width: 0; scroll-margin-top: 14px; }
+.content-inner { animation: reveal .23s ease both; }
+@keyframes reveal { from { opacity: .96; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.welcome, .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); }
+.welcome { padding: 26px 0 18px; }
+.welcome h2 { font: 400 28px/1.2 var(--serif); letter-spacing: -.045em; margin: 0 0 7px; }
+.welcome p { margin: 0; color: var(--muted); font-size: 14px; }
+.hint, .section-no { color: var(--muted); }
+.hint { white-space: nowrap; font-size: 9px; }
+.section-head { padding: 27px 0 23px; }
+.section-head h1 { margin: 0; font: 400 clamp(36px, 3.65vw, 54px)/1.05 var(--serif); letter-spacing: -.055em; }
+.pub { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 15px 34px; border-top: 1px solid var(--line); padding: 22px 0; }
+.pub-meta, .subhead { color: var(--accent); text-transform: uppercase; font-size: 11px; }
+.pub-meta { margin: 3px 0 0; }
+.pub-title, .work-row h3 { font-size: 17px; line-height: 1.45; font-weight: 600; letter-spacing: -.017em; margin: 0 0 6px; }
+.authors, .pub-desc, .work-row p { font-size: 13px; line-height: 1.7; margin: 0 0 6px; color: var(--muted); }
+.authors b { color: var(--ink); font-weight: 600; }
+.award { display: flex; align-items: center; gap: 7px; color: var(--deep); font-size: 12px; margin: 8px 0 2px; }
+.subhead { margin: 18px 0 9px; }
+.work-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; border-top: 1px solid var(--line); padding: 18px 0; }
+.work-row time, .note { color: var(--muted); font-size: 12px; }
+.work-row time { font-family: var(--mono); padding-top: 5px; }
+.note { margin: 9px 0 0; }
+.site-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 22px 0 32px; margin-top: 30px; font-size: 12px; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Life */
+.life-overview { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(20px, 3.8vw, 62px); padding: 5px 0 17px; }
+.life-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 13px; }
+.life-heading h3 { font: 400 29px/1.15 var(--serif); letter-spacing: -.045em; margin: 0; }
+.map-frame { position: relative; isolation: isolate; overflow: hidden; background: #e8f0f5; border: 1px solid #cbd4df; border-radius: 3px; }
+.map-frame > svg { display: block; width: 100%; height: auto; }
+.chat-header .avatar { border: 1px solid #a8afbe; background: var(--portrait) center 40%/cover; border-radius: 3px; flex: none; width: 36px; height: 41px; }
+
+.chat-shell { max-width: 740px; margin: 0 auto 18px; padding: 4px 0 16px; }
+.chat-header { display: flex; align-items: center; gap: 12px; padding: 3px 0 15px; border-bottom: 1px solid var(--line); }
+.chat-header strong { display: block; font-size: 14px; line-height: 1.4; }
+.chat-header small, .chat-info { font-size: 12px; color: var(--muted); }
+.chat-thread { display: flex; flex-direction: column; gap: 13px; min-height: 106px; padding: 19px 0 12px; }
+.bubble { width: fit-content; max-width: 90%; border-radius: 3px 13px 13px; background: #eaf0f6; color: var(--ink); padding: 11px 15px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.outgoing { align-self: flex-end; border-radius: 13px 3px 13px 13px; background: var(--tint); }
+.chat-composer { display: grid; grid-template-columns: 42px minmax(0,1fr) auto; align-items: end; gap: 10px; padding: 12px 0 3px; border-top: 1px solid var(--line); }
+.visitor-avatar { position: relative; display: grid; place-items: center; width: 42px; height: 42px; background: transparent; border: 1px dashed #ac93a5; border-radius: 50%; color: var(--accent); }
+.visitor-avatar.has-email::after { position: absolute; content: ""; right: 0; bottom: 0; width: 8px; height: 8px; background: var(--accent); border: 2px solid var(--paper); border-radius: 50%; }
+.chat-composer textarea, .email-editor input { min-width: 0; width: 100%; padding: 10px 13px; border: 1px solid #bcc8d4; border-radius: 6px; background: white; font-size: 14px; }
+.chat-composer textarea { min-height: 44px; max-height: 170px; resize: vertical; line-height: 1.5; }
+.send-btn, .email-editor button { border: 1px solid #b293a6; color: var(--deep); background: var(--paper); border-radius: 6px; }
+.send-btn { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-weight: 550; font-size: 13px; }
+.send-btn:hover, .visitor-avatar:hover, .email-editor button:hover { background: var(--tint); }
+.send-btn:disabled { opacity: .55; cursor: wait; }
+.email-editor { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 10px 0 13px; margin-left: 52px; }
+.email-editor label { grid-column: 1/-1; font-size: 12px; color: var(--muted); }
+.email-editor button { font-size: 12px; padding: 6px 12px; }
+.chat-info, .chat-feedback { margin: 6px 0 0 52px; }
+.chat-info a { text-decoration: underline; }
+.chat-feedback { min-height: 17px; color: var(--deep); font-size: 12px; }
+.chat-feedback.error { color: #92365d; }
+
+@media (max-width: 950px) and (min-width: 761px) {
+  .wrap { padding: 0 30px; }
+  .canvas { grid-template-columns: minmax(0,.86fr) minmax(0,1.18fr); gap: 12px; }
+  .name-row { gap: 16px; }
+  .identity h1 { font-size: 69px; }
+  .portrait-frame { flex-basis: 90px; }
+  .intro-copy { font-size: 14px; }
+  .scene-guide { font-size: 11px; }
+  .object-label { font-size: 20px; }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 0 clamp(18px,5.5vw,30px); }
+  .site-header { min-height: 0; flex-wrap: wrap; gap: 9px; padding: 17px 0 10px; }
+  .site-nav { width: 100%; justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
+  .nav-btn, .scholar-link { font-size: 12px; }
+  .canvas { grid-template-columns: minmax(0,1fr); gap: 17px; padding: 27px 0 20px; }
+  .name-row { gap: clamp(24px,7vw,47px); }
+  .identity h1 { font-size: clamp(63px,15vw,82px); }
+  .portrait-frame { flex-basis: clamp(87px,25vw,113px); }
+  .eyebrow { margin-bottom: 15px; }
+  .chinese { margin: 11px 0 14px; }
+  .intro-copy { font-size: 14px; max-width: 550px; margin-bottom: 12px; }
+  .scene-col { width: min(calc(100% + 16px), 580px); justify-self: center; }
+  .scene-guide { top: 3%; right: 3%; font-size: 11px; }
+  .scene-controls { margin-top: -2px; }
+  .object-label { font-size: 22px; }
+  .welcome { display: block; padding: 20px 0 12px; }
+  .welcome h2 { font-size: 26px; }
+  .hint { margin-top: 11px; white-space: normal; }
+  .section-head { padding: 20px 0 17px; }
+  .section-no { font-size: 9px; }
+  .pub { grid-template-columns: 1fr; gap: 6px; padding: 17px 0; }
+  .pub-title, .work-row h3 { font-size: 16px; }
+  .life-overview { grid-template-columns: minmax(0,1fr); gap: 25px; }
+  .life-heading { margin-bottom: 10px; }
+  .life-heading h3 { font-size: 26px; }
+  .email-editor, .chat-info, .chat-feedback { margin-left: 0; }
+  .site-footer { margin-top: 20px; gap: 8px; }
+  .work-row time { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.workspace-frame { position: relative; aspect-ratio: 738 / 530; }
+.workspace-frame .scene-svg, #yam-canvas { display: block; width: 100%; height: 100%; }
+#yam-canvas { position: absolute; inset: 0; pointer-events: none; }
+.scene-guide { z-index: 1; }
+.joint-toggle { display: inline-flex; align-items: center; gap: 7px; margin-right: auto; padding: 7px 0; background: none; border: none; color: var(--body); font-size: 12px; }
+.joint-toggle::after { content: ''; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg); }
+.joint-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.joint-toggle:hover { color: var(--accent); }
+.scene-controls { padding-left: 4%; align-items: center; }
+.joint-panel { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 19px; padding: 14px 0 3px; margin: 3px 3% 0 4%; border-top: 1px solid var(--line); }
+.joint-panel label { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; color: var(--body); font: 11px/1.4 var(--sans); }
+.joint-panel output { grid-row: 1; grid-column: 2; color: var(--accent); font: 10px var(--mono); }
+.joint-panel input { grid-row: 2; grid-column: 1/-1; min-width: 0; width: 100%; height: 19px; accent-color: var(--accent); margin: 0; }
+@media(max-width:760px) { .joint-panel { gap: 10px 18px; } }
+
+:root { --portrait: url("../portfolio-assets/photo-41ec38ced46b.jpg"); }
+@font-face{font-family:Explora;src:url('../portfolio-assets/explora-a29a1b2f59ea.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+:root { --tooth:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjQiIGhlaWdodD0iMTY0Ij48ZmlsdGVyIGlkPSJncmFpbiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii42MSIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIgc2VlZD0iMTEiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAuMjMgMCAwIDAgMCAuMTYgMCAwIDAgMCAuMjcgLjA1MiAuMDQxIC4wMjcgMCAtLjAzOCIvPjwvZmlsdGVyPjxwYXRoIGZpbGw9IiNmZmYiIGZpbHRlcj0idXJsKCNncmFpbikiIGQ9Ik0wIDBoMTY0djE2NEgweiIvPjwvc3ZnPg=="); --ink-rule:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNiIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PHBhdGggZD0iTTEgMy45UTY1IDIuOCAxMTUgMy4xVDI0MSAzLjNRMzAzIDIuMyAzNjQgMy4zVDUzMyAyLjdRNjE5IDMuNiA2ODYgMi44VDgyMCAzLjFROTAwIDIuMSA5NTkgMi45IiBmaWxsPSJub25lIiBzdHJva2U9IiNiOGFlYjUiIHN0cm9rZS1vcGFjaXR5PSIuNTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjA1Ii8+PHBhdGggZD0iTTYgNFE5NCAzLjQgMTQyIDQuMk0zNDcgNHE3Mi0xLjIgMTEyLS4ybTI0MC41LS4zcTcyLTEuMiAxNTYuNS0uMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzdiOWMxIiBzdHJva2Utb3BhY2l0eT0iLjMwIiBzdHJva2Utd2lkdGg9Ii41NSIvPjwvc3ZnPg=="); --pen-swash:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjgiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1OWJhYSIgc3Ryb2tlLXdpZHRoPSIuODkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTMgMThDMzIgMjAgNzIgOSAxMDcgMTFzNDggMTAgNjEgNWMxMy01IDItMTctMi05LTQgOCAxMCAxNSAxNyA3Ii8+PHBhdGggZD0iTTE4MSAxMGMtMy42LTQuMyAxLjItNyAzLjUtMy4zIDIuMS01LjQgNy41LTMuNSA1LjQuNy0xLjIgMi4xLTQuNCA0LjUtNS4yIDYuNHoiLz48L2c+PC9zdmc+"); }
+
+:root { --paper:#fbfaf8; --ink:#303e54; --body:#465064; --muted:#6c6873; --line:#dedade; --tint:#f2ebee; --script:'Explora',Georgia,serif; }
+body { background-color:var(--paper); background-image:var(--tooth); }
+.site-header, .chat-header { border-bottom-color:transparent; background:var(--ink-rule) center bottom/100% 5px no-repeat; }
+.welcome,.section-head,.work-row,.pub,.site-footer,.chat-composer,.joint-panel { border-top-color:transparent; background:var(--ink-rule) center top/100% 5px no-repeat; }
+.wordmark .mark { font-family:var(--script);font-style:normal;font-weight:400;font-size:27px;vertical-align:-2px; }
+.name-ink { position:relative; }
+.name-ink::after { content:'';position:absolute;left:3%;right:-4%;height:.28em;bottom:-.18em;background:var(--pen-swash) center/100% 100% no-repeat;pointer-events:none; }
+.chinese { margin-top:19px; }
+.portrait-frame { background:#fffdfb;border-color:#c9c3c8; }
+.scene-guide { top:1%; right:2%; transform:translateY(-.45em); color:#643e72; font:400 clamp(19px,1.85vw,28px)/1.15 var(--script); -webkit-text-stroke:.22px currentColor; white-space:nowrap; }
+.workspace-frame { isolation:isolate; }
+.scene-svg .object-label { font:normal 28px/1 var(--script);fill:#736776;stroke:#736776;stroke-width:.32px;text-shadow:0 .6px 1px #fff; }
+.object:hover .object-label,.object.selected .object-label,.object.drop-target .object-label { fill:#736173; }
+.object .pad { stroke-dasharray:2.4 2.1; }
+.scene-controls { position:relative; }
+.life-heading h3 { font:normal 39px/.95 var(--script);letter-spacing:.003em; }
+.feed-intro { font:normal 22px/1.2 var(--script); }
+.map-frame { border:1px solid #cdc8ce; border-radius:2px 5px 3px 2px; background:#dae3e9;box-shadow:inset 0 0 0 3px #f9efdf; }
+.map-frame::after { content:'';pointer-events:none;position:absolute;inset:0;background-image:var(--tooth);mix-blend-mode:multiply;opacity:.50;box-shadow:inset 0 0 0 2px #fcfaf852; }
+.bubble { background:#eef0f3; }.bubble.outgoing {background:#f2e9ed;}
+.eyebrow,.section-no,.hint,.status,.pub-meta { letter-spacing:.065em; }
+.award svg,.send-btn svg,.visitor-avatar svg { stroke-linecap:round;stroke-linejoin:round;filter:url(#quill); }
+@media(max-width:760px) { .scene-svg .object-label { font-size:32px; }.scene-guide {font-size:clamp(17px,4.4vw,23px);top:0;}.name-ink::after {bottom:-.20em;}.chinese{margin-top:16px;}.life-heading h3{font-size:34px;} }
+
+
+.experience-link { color:var(--accent);font:550 13px var(--sans);text-decoration:underline;text-decoration-color:#c6afbd;text-underline-offset:3px; }
+.names { display:flex;align-items:baseline;gap:10px; }
+.names .english-name { font:italic 20px/1.3 var(--serif);letter-spacing:0;color:#735a6d; }
+.name-divider { color:#b3a2ad; }
+.scene-svg .object-label { font:500 19px/1.1 var(--serif);font-variant:small-caps;letter-spacing:.042em;fill:#706871;stroke:none;text-shadow:none; }
+@media(max-width:760px){.scene-svg .object-label{font-size:24px;letter-spacing:.006em;}}
+.biography .intro-copy { max-width:48ch;line-height:1.58;margin-bottom:12px; }
+.biography strong { font-weight:600; }
+@media(min-width:761px) {
+  .canvas { grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.3vw,36px); }
+  .name-row { gap:clamp(18px,2vw,30px); }
+  .identity h1 { font-size:clamp(68px,6.25vw,92px); }
+  .portrait-frame { flex-basis:clamp(115px,12.3vw,185px); }
+  .biography .intro-copy { max-width:64ch; }
+  .scene-svg .object-label { font-size:23px; }
+}
+@media(min-width:1120px){.identity h1 br{display:none;}.name-row h1{white-space:nowrap;}}
+@media(max-width:365px){.site-nav{flex-wrap:wrap;justify-content:flex-start;column-gap:14px;row-gap:1px;}}
+
+.scene-svg .object-label { font:normal 32px/1 var(--script);letter-spacing:.008em;fill:#746a79;stroke:#746a79;stroke-width:.18px;paint-order:stroke; }
+@media(max-width:760px){.scene-svg .object-label{font-size:34px;}}
+
+.illustrated-pub {
+  display: grid; grid-template-columns: minmax(220px, .84fr) minmax(0, 1.75fr);
+  gap: clamp(22px, 3.75vw, 54px); align-items: center;
+  padding: clamp(22px, 3vw, 38px) clamp(14px, 1.7vw, 25px);
+}
+.research-group > h2 { margin: 0 0 13px; color: var(--ink); font: italic 400 clamp(27px,2.5vw,37px)/1.16 var(--serif); letter-spacing: -.025em; }
+.research-group + .research-group { margin-top: clamp(35px,4vw,58px); }
+.research-image { position: relative; width: min(100%,510px); }
+.conference-ribbon {
+  position: absolute; top: 11px; left: -6px; padding: 4px 11px;
+  background: #76528b; color: white; font: 600 12px/1.3 var(--sans);
+  letter-spacing: .025em; pointer-events: none;
+}
+.research-scholar { margin-top: 10px; padding: 20px 0 0; border-top: 1px solid var(--line); }
+.pub-figure {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10;
+  background: #fff; border: 1px solid #e1dcdd; border-radius: 3px;
+  overflow: hidden; transition: border-color .18s;
+}
+.pub-figure:hover { border-color: #a78c9e; }
+.pub-figure img { display: block; width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
+.pub-details { min-width: 0; }
+.illustrated-pub .pub-title {
+  font: 500 clamp(22px, 2.05vw, 32px)/1.14 var(--serif); letter-spacing: -.028em;
+  color: var(--ink); margin: 0 0 9px;
+}
+.illustrated-pub .authors { color: var(--body); font-size: 13px; line-height: 1.5; }
+.illustrated-pub .authors b { color: var(--ink); font-weight: 650; }
+.illustrated-pub .equal-author, .illustrated-pub .equal-author b, .illustrated-pub .equal-note { color: #79558b; }
+.equal-author { white-space: nowrap; }
+.equal-author sup { font-size: .8em; line-height: 0; }
+.illustrated-pub .equal-note { margin: -2px 0 8px; font-size: 11px; }
+.illustrated-pub .pub-meta { margin: 5px 0 9px; }
+.illustrated-pub .pub-desc { max-width: 76ch; color: var(--body); line-height: 1.55; font-size: 14px; }
+.illustrated-pub .pub-links { gap: 8px 21px; margin-top: 11px; }
+.illustrated-pub .pub-links a { text-decoration: underline; text-decoration-color: #c1a9b5; text-underline-offset: 4px; padding: 3px 0; }
+.experience-tracks {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start; gap: clamp(32px, 6vw, 95px); padding: 3px 0 8px;
+}
+.experience-track { min-width: 0; --timeline-ink: #ad869c; }
+.experience-track:nth-child(2) { --timeline-ink: #9397ae; }
+.experience-track .subhead {
+  margin: 0; color: var(--ink); text-transform: none;
+  font: italic 400 clamp(27px, 2.5vw, 37px)/1.16 var(--serif); letter-spacing: -.025em;
+}
+.timeline { margin: 0; padding: 43px 0 0; list-style: none; }
+.timeline .timeline-event {
+  position: relative; display: block; padding: 0 0 clamp(35px, 3.8vw, 54px) 71px;
+  border: 0; background: none;
+}
+.timeline .timeline-event:last-child { padding-bottom: 0; }
+.institution-entry { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 15px; align-items: start; }
+.institution-icon { display: grid; place-items: center; height: 42px; margin-top: 4px; }
+.institution-icon img { display: block; width: 40px; height: 40px; object-fit: contain; }
+.institution-icon.fudan, .institution-icon.x-square { mix-blend-mode: multiply; }
+.institution-icon.shanghai { height: 31px; margin-top: 10px; border-radius: 4px; background: #025f84; }
+.institution-icon.shanghai img { width: 39px; height: auto; }
+.institution-icon.berkeley img { width: 37px; height: 37px; }
+.timeline-event time { display: block; padding: 0; color: var(--accent); font: 500 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .045em; }
+.timeline-event h4 { font: 500 clamp(21px, 1.9vw, 29px)/1.13 var(--serif); color: var(--ink); letter-spacing: -.02em; margin: 7px 0 5px; }
+.timeline-event p { max-width: 45ch; font-size: 14px; line-height: 1.58; margin: 0 0 3px; color: var(--body); }
+.timeline-event .experience-link { display: inline-block; margin-top: 4px; }
+.timeline-line, .timeline-arrow { position: absolute; left: 0; width: 66px; overflow: visible; pointer-events: none; }
+.timeline-line { top: 9px; height: 100%; }
+.timeline-arrow { bottom: calc(100% - 9px); height: 40px; }
+.timeline-line path, .timeline-arrow path { fill: none; stroke: var(--timeline-ink); stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+.timeline-dot { position: absolute; z-index: 1; top: 9px; left: var(--station-x); transform: translate(-50%,-50%); width: 9px; height: 9px; border: 1.5px solid var(--timeline-ink); background: var(--paper); border-radius: 50%; }
+.timeline-event:first-child .timeline-dot { background: var(--timeline-ink); box-shadow: 0 0 0 2px var(--paper); }
+@media(max-width:760px){
+  .illustrated-pub { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 23px 13px; }
+  .pub-figure { width: min(100%, 510px); }
+  .illustrated-pub .pub-title { font-size: 24px; }
+  .experience-tracks { grid-template-columns: minmax(0,1fr); gap: 32px; padding-bottom: 10px; }
+  .timeline .timeline-event { padding-left: 62px; }
+  .institution-entry { grid-template-columns: 40px minmax(0,1fr); gap: 10px; }
+  .institution-icon.shanghai img { width: 34px; }
+  .timeline { padding-top: 38px; }
+}
+.atlas-controls { display: flex; align-items: baseline; gap: 10px; margin: 13px 1px 0; color: var(--muted); font-size: 12px; }
+.portrait-frame { padding: 0; border: 0; background: transparent; }
+.portrait-photo { border: 3px solid #fffdfb; outline: 1px solid #c9c3c8; border-radius: 2px; }
+.portrait-frame figcaption { width: max-content; max-width: calc(100% + 1.5em); margin-top: 8px; color: #66646b; font: 400 clamp(11px, .85vw, 13px)/1.4 var(--sans); text-align: left; text-wrap: balance; }
+.wechat-contact { padding: 3px 0; color: var(--accent); }
+.tiny-links { row-gap: 5px; }
+.tiny-links .wechat-contact { white-space: nowrap; font-size: inherit; }
+.wechat-id { display: inline-block; color: var(--ink); font-family: var(--mono); font-size: .95em; user-select: all; -webkit-user-select: all; }
+.chat-header .wechat-contact { display: block; width: fit-content; margin-top: 3px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+#wechat-dialog { width: min(360px,calc(100vw - 36px)); max-height: 92vh; max-height: 92dvh; padding: 14px 18px 16px; border: 1px solid #ccbece; border-radius: 9px; background: #fff; color: var(--ink); overflow: auto; box-shadow: 0 12px 48px #25203938; }
+#wechat-dialog::backdrop { background: rgba(29,30,46,.6); }
+.qr-heading { display: flex; align-items: center; justify-content: space-between; }
+.qr-heading h2 { margin: 0; font: 400 25px/1.2 var(--serif); }
+.qr-heading button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font: 24px/1 var(--sans); }
+.qr-heading button:hover { background: #f4eef4; }
+.wechat-qr { display: block; width: 100%; height: auto; }
+.qr-account { margin: 8px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+.atlas-controls select { min-height: 32px; max-width: 72%; padding: 4px 7px; border: 1px solid #d2c8d2; border-radius: 3px; background: var(--paper); font: inherit; color: var(--ink); }
+.travel-dot { fill: #85558b; stroke: #fff8f3; stroke-width: .7px; vector-effect: non-scaling-stroke; cursor: pointer; }
+.travel-dot:hover, .travel-dot.current-place { fill: #593367; }
+.film-timeline { list-style: none; margin: 0; padding: 0; }
+.film-timeline li { position: relative; padding: 0 0 0 25px; }
+.film-timeline li::before { content: ''; position: absolute; left: 4px; top: 32px; bottom: -32px; width: 1px; background: #c3aebe; }
+.film-timeline li:last-child::before { display: none; }
+.film-timeline li::after { content: ''; position: absolute; left: 0; top: 28px; width: 9px; height: 9px; border: 1px solid #926f91; border-radius: 50%; background: var(--paper); }
+.film-entry { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) clamp(86px,9vw,130px); align-items: center; gap: 12px; padding: 12px 0 15px; border: 0; border-bottom: 1px solid #e1d8df; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.film-entry:hover .film-title, .film-entry:focus-visible .film-title { color: #79558b; }
+.film-copy time { display: block; color: var(--accent); font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .055em; }
+.film-title { display: block; margin-top: 4px; font: 400 clamp(20px,1.85vw,29px)/1.17 var(--serif); }
+.film-thumb { position: relative; overflow: hidden; display: grid; place-items: center; border-radius: 3px; aspect-ratio: 16/10; background: #e7dfe4; }
+.film-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-entry[data-film="year-2025"] .film-thumb { width: clamp(68px,5.9vw,81px); aspect-ratio: 711/964; justify-self: end; }
+.film-play, .film-time { position: absolute; color: white; background: #252137b8; }
+.film-play { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; font: 11px/1 sans-serif; padding-left: 2px; }
+.film-entry[data-film="year-2024"] .film-play, .film-entry[data-film="year-2025"] .film-play { left: 4px; bottom: 4px; }
+.film-entry[data-film="year-2024"] .film-thumb { aspect-ratio: 4/3; }
+.film-time { right: 3px; bottom: 3px; padding: 1px 4px; border-radius: 2px; font: 9px/1.4 var(--mono); }
+#film-viewer { width: min(900px,94vw); max-width: 96vw; max-height: 94vh; max-height: 94dvh; padding: 12px 16px 16px; overflow: auto; border: 1px solid #bdaec0; border-radius: 6px; background: var(--paper); color: var(--ink); }
+#film-viewer::backdrop { background: rgba(29,34,53,.72); }
+.film-viewer-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.film-viewer-bar h3 { margin: 0; font: 400 clamp(22px,2.3vw,32px)/1.2 var(--serif); }
+.film-close { width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font-size: 28px; cursor: pointer; }
+#life-player { display: block; width: 100%; height: min(66vh,65vw); max-height: 70dvh; min-height: 150px; background: #181725; border-radius: 3px; object-fit: contain; }
+@media (max-width:760px){
+  .film-entry { grid-template-columns:minmax(0,1fr) clamp(90px,23vw,128px); }
+  #life-player { height: min(65vh,108vw); }
+}
+
+
+.research-page { padding-top: clamp(18px, 3vw, 42px); }
+</style>
+  <!-- Copyright 2011 The Explora Project Authors (https://github.com/googlefonts/explora)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE. -->
+</head>
+<body><div class="wrap">
+  <header class="site-header"><a href="/" id="brand" class="wordmark" aria-label="Yuyin Yang, home"><span class="mark">YY</span> Yuyin Yang</a>
+    <nav class="site-nav" aria-label="Primary navigation"><a class="nav-btn" href="/">Home</a><a class="scholar-link" href="https://scholar.google.com/citations?user=0yB_bqEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar ↗</a></nav>
+  </header>
+  <main class="research-page"><div class="content-inner"><div class="section-head"><h1>Research<em>.</em></h1></div><section class="research-group" aria-labelledby="selected-works"><h2 id="selected-works">Selected Works</h2><article class="pub illustrated-pub" data-study="wall">
+      <div class="research-image"><a class="pub-figure" href="https://x2robot.com/en/blog/wall-oss-1" target="_blank" rel="noopener" aria-label="Open the project page for WALL-OSS-1.0: Understand More, Act Better"><img src="../portfolio-assets/figure-bbf7c19ab30b.webp" alt="WALL-OSS-1.0 launch cover showing robot arms performing manipulation tasks across different workspaces." decoding="async"></a></div>
+      <div class="pub-details"><h3 class="pub-title"><a href="https://x2robot.com/en/blog/wall-oss-1" target="_blank" rel="noopener">WALL-OSS-1.0: Understand More, Act Better</a></h3>
+        <p class="authors">X Square Robot Team (including <strong>Evelyn Yang</strong>)</p><div class="pub-meta"><time datetime="2026-11-23">Nov 23, 2026</time> · X Square Robot Blog</div><p class="pub-desc">A single pretrained vision-language-action policy follows instructions to use unfamiliar tools, coordinate both arms, and recover from errors without task-specific fine-tuning.</p>
+        <div class="pub-links"><a href="https://x2robot.com/en/blog/wall-oss-1" target="_blank" rel="noopener">Project</a><a href="https://github.com/X-Square-Robot/xinfer" target="_blank" rel="noopener">Inference code</a><a href="https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo-base" target="_blank" rel="noopener">Lite checkpoint</a></div>
+      </div></article>
+<article class="pub illustrated-pub" data-study="vla15">
+      <div class="research-image"><a class="pub-figure" href="https://sage-physicalai.github.io/internvla-a15.github.io/reference-assets/paper/teaser.png" target="_blank" rel="noopener" aria-label="View the original figure for InternVLA-A1.5: Unifying Understanding, Latent Foresight, and Action for Compositional Generalization"><img src="../portfolio-assets/figure-8fffb4504954.webp" alt="InternVLA-A1.5 overview showing training data, model architecture, simulation benchmarks, and robot tasks." decoding="async"></a></div>
+      <div class="pub-details"><h3 class="pub-title"><a href="https://sage-physicalai.github.io/internvla-a15.github.io/" target="_blank" rel="noopener">InternVLA-A1.5: Unifying Understanding, Latent Foresight, and Action for Compositional Generalization</a></h3>
+        <p class="authors"><span class="equal-author">Haoxiang Ma<sup>*</sup></span>, <span class="equal-author">Junhao Cai<sup>*</sup></span>, <span class="equal-author">Xiaoxu Xu<sup>*</sup></span>, <span class="equal-author">Hao Li<sup>*</sup></span>, <span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Yang Tian<sup>*</sup></span>, et al.</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2026-07-06">Jul 6, 2026</time> · arXiv v1</div><p class="pub-desc">During training, InternVLA-A1.5 learns a compact representation of what happens next. At inference, it predicts actions directly, including for unfamiliar combinations of instructions and objects.</p>
+        <div class="pub-links"><a href="https://sage-physicalai.github.io/internvla-a15.github.io/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2607.04988" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Sage-PhysicalAI/SageVLA-A-series/tree/internvla-a15" target="_blank" rel="noopener">Code</a></div>
+      </div></article>
+<article class="pub illustrated-pub" data-study="data">
+      <div class="research-image"><a class="pub-figure" href="https://arxiv.org/html/2511.16651v1#S0.F1" target="_blank" rel="noopener" aria-label="View the original figure for InternData-A1: Pioneering High-Fidelity Synthetic Data for Pre-training Generalist Policy"><img src="../portfolio-assets/figure-38b8381a2890.webp" alt="Figure 1 of InternData-A1, a montage of simulated objects, manipulation tasks, and robot embodiments." decoding="async"></a><span class="conference-ribbon">CVPR 2026</span></div>
+      <div class="pub-details"><h3 class="pub-title"><a href="https://sage-physicalai.github.io/interndata-a1.github.io/" target="_blank" rel="noopener">InternData-A1: Pioneering High-Fidelity Synthetic Data for Pre-training Generalist Policy</a></h3>
+        <p class="authors"><span class="equal-author">Yang Tian<sup>*</sup></span>, <span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Yiman Xie<sup>*</sup></span>, <span class="equal-author">Zetao Cai<sup>*</sup></span>, <span class="equal-author">Xu Shi<sup>*</sup></span>, et al.</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2025-11-20">Nov 20, 2025</time> · arXiv v1 · CVPR 2026</div><p class="pub-desc">A physics-based simulation pipeline generates over 630,000 trajectories across four robot embodiments and 70 tasks to pretrain manipulation policies.</p>
+        <p class="award"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M9 12l-3 9 6-3 6 3-3-9"/></svg> EAI-100 Top 10 Dataset · 2026</p><div class="pub-links"><a href="https://sage-physicalai.github.io/interndata-a1.github.io/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2511.16651" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Sage-PhysicalAI/InternDataEngine" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/InternRobotics/InternData-A1" target="_blank" rel="noopener">Dataset</a></div>
+      </div></article>
+<article class="pub illustrated-pub" data-study="ppi">
+      <div class="research-image"><a class="pub-figure" href="https://yuyinyang3y.github.io/PPI/static/images/ppi_teaser.png" target="_blank" rel="noopener" aria-label="View the original figure for Gripper Keypose and Object Pointflow as Interfaces for Bimanual Robotic Manipulation"><img src="../portfolio-assets/figure-166143ccb2cf.webp" alt="PPI overview showing gripper keyposes and object pointflow during a two-arm plate-cleaning task." decoding="async"></a><span class="conference-ribbon">RSS 2025</span></div>
+      <div class="pub-details"><h3 class="pub-title"><a href="https://yuyinyang3y.github.io/PPI/" target="_blank" rel="noopener">Gripper Keypose and Object Pointflow as Interfaces for Bimanual Robotic Manipulation</a></h3>
+        <p class="authors"><span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Zetao Cai<sup>*</sup></span>, Yang Tian, Jia Zeng, Jiangmiao Pang</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2025-04-24">Apr 24, 2025</time> · arXiv v1 · RSS 2025 · Oral</div><p class="pub-desc">PPI predicts where the grippers should go and how objects should move, then uses those predictions to guide continuous two-arm manipulation.</p>
+        <div class="pub-links"><a href="https://yuyinyang3y.github.io/PPI/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2504.17784" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Sage-PhysicalAI/PPI" target="_blank" rel="noopener">Code</a></div>
+      </div></article></section><section class="research-group" aria-labelledby="other-works"><h2 id="other-works">Other Publications</h2><article class="pub illustrated-pub" data-study="skel">
+      <div class="research-image"><a class="pub-figure" href="https://healorcai.github.io/Skel-WAM/static/images/teaser.png" target="_blank" rel="noopener" aria-label="View the original figure for Skel-WAM: A Hand-Skeleton-Conditioned World Action Model for Human-to-Robot Manipulation Transfer"><img src="../portfolio-assets/figure-9392efb9afde.webp" alt="Skel-WAM aligns human and robot demonstrations using a shared hand skeleton and compares their predicted motion." decoding="async"></a></div>
+      <div class="pub-details"><h3 class="pub-title"><a href="https://healorcai.github.io/Skel-WAM/" target="_blank" rel="noopener">Skel-WAM: A Hand-Skeleton-Conditioned World Action Model for Human-to-Robot Manipulation Transfer</a></h3>
+        <p class="authors">Zetao Cai, Yaping Li, Yiqun Wang, Xinyu Zhan, <b>Yuyin Yang</b>, Haoxiang Ma, Kailin Li, Tao Lu, Jiangmiao Pang, Linning Xu, Dahua Lin</p><div class="pub-meta"><time datetime="2026-09-18">Sep 18, 2026</time> · arXiv v1</div><p class="pub-desc">Skel-WAM represents human and robot movements with a shared hand skeleton, so examples from human videos can teach robots new variations of a manipulation task.</p>
+        <div class="pub-links"><a href="https://healorcai.github.io/Skel-WAM/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2609.21514" target="_blank" rel="noopener">Paper</a><a href="https://github.com/HealorCai/Skel-WAM" target="_blank" rel="noopener">Code</a></div>
+      </div></article>
+<article class="pub illustrated-pub" data-study="vla">
+      <div class="research-image"><a class="pub-figure" href="https://sage-physicalai.github.io/internvla-a1.github.io/imgs/teaser_InternVLA-A1.png" target="_blank" rel="noopener" aria-label="View the original figure for InternVLA-A1: Unifying Understanding, Generation and Action for Robotic Manipulation"><img src="../portfolio-assets/figure-736447ae75bf.webp" alt="InternVLA-A1 connects human video, synthetic data, and real robot data to understanding, prediction, and action." decoding="async"></a></div>
+      <div class="pub-details"><h3 class="pub-title"><a href="https://sage-physicalai.github.io/internvla-a1.github.io/" target="_blank" rel="noopener">InternVLA-A1: Unifying Understanding, Generation and Action for Robotic Manipulation</a></h3>
+        <p class="authors">InternVLA-A1 Team (including <b>Yuyin Yang</b>)</p><div class="pub-meta"><time datetime="2026-01-05">Jan 5, 2026</time> · arXiv v1</div><p class="pub-desc">InternVLA-A1 combines scene understanding, visual prediction, and action generation in a single policy for static tasks and moving objects.</p>
+        <div class="pub-links"><a href="https://sage-physicalai.github.io/internvla-a1.github.io/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2601.02456" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Sage-PhysicalAI/SageVLA-A-series/tree/InternVLA-A1" target="_blank" rel="noopener">Code</a></div>
+      </div></article></section><div class="pub-links research-scholar"><a href="https://scholar.google.com/citations?user=0yB_bqEAAAAJ&amp;hl=en" target="_blank" rel="noopener">All publications on Google Scholar ↗</a></div></div></main>
+  <footer class="site-footer"><span>© <span id="year">2026</span> Yuyin Yang · Fudan University</span><a href="mailto:yuyinyang25@m.fudan.edu.cn">Get in touch ↗</a></footer>
+</div></body></html>
