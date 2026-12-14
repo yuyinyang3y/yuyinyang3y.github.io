@@ -109,6 +109,32 @@ button, a { touch-action: manipulation; }
 .life-heading h3 { font: 400 29px/1.15 var(--serif); letter-spacing: -.045em; margin: 0; }
 .map-frame { position: relative; isolation: isolate; overflow: hidden; background: #e8f0f5; border: 1px solid #cbd4df; border-radius: 3px; }
 .map-frame > svg { display: block; width: 100%; height: auto; }
+.chat-header .avatar { border: 1px solid #a8afbe; background: var(--portrait) center 40%/cover; border-radius: 3px; flex: none; width: 36px; height: 41px; }
+
+.chat-shell { max-width: 740px; margin: 0 auto 18px; padding: 4px 0 16px; }
+.chat-header { display: flex; align-items: center; gap: 12px; padding: 3px 0 15px; border-bottom: 1px solid var(--line); }
+.chat-header strong { display: block; font-size: 14px; line-height: 1.4; }
+.chat-header small, .chat-info { font-size: 12px; color: var(--muted); }
+.chat-thread { display: flex; flex-direction: column; gap: 13px; min-height: 106px; padding: 19px 0 12px; }
+.bubble { width: fit-content; max-width: 90%; border-radius: 3px 13px 13px; background: #eaf0f6; color: var(--ink); padding: 11px 15px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.outgoing { align-self: flex-end; border-radius: 13px 3px 13px 13px; background: var(--tint); }
+.chat-composer { display: grid; grid-template-columns: 42px minmax(0,1fr) auto; align-items: end; gap: 10px; padding: 12px 0 3px; border-top: 1px solid var(--line); }
+.visitor-avatar { position: relative; display: grid; place-items: center; width: 42px; height: 42px; background: transparent; border: 1px dashed #ac93a5; border-radius: 50%; color: var(--accent); }
+.visitor-avatar.has-email::after { position: absolute; content: ""; right: 0; bottom: 0; width: 8px; height: 8px; background: var(--accent); border: 2px solid var(--paper); border-radius: 50%; }
+.chat-composer textarea, .email-editor input { min-width: 0; width: 100%; padding: 10px 13px; border: 1px solid #bcc8d4; border-radius: 6px; background: white; font-size: 14px; }
+.chat-composer textarea { min-height: 44px; max-height: 170px; resize: vertical; line-height: 1.5; }
+.send-btn, .email-editor button { border: 1px solid #b293a6; color: var(--deep); background: var(--paper); border-radius: 6px; }
+.send-btn { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-weight: 550; font-size: 13px; }
+.send-btn:hover, .visitor-avatar:hover, .email-editor button:hover { background: var(--tint); }
+.send-btn:disabled { opacity: .55; cursor: wait; }
+.email-editor { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 10px 0 13px; margin-left: 52px; }
+.email-editor label { grid-column: 1/-1; font-size: 12px; color: var(--muted); }
+.email-editor button { font-size: 12px; padding: 6px 12px; }
+.chat-info, .chat-feedback { margin: 6px 0 0 52px; }
+.chat-info a { text-decoration: underline; }
+.chat-feedback { min-height: 17px; color: var(--deep); font-size: 12px; }
+.chat-feedback.error { color: #92365d; }
+
 @media (max-width: 950px) and (min-width: 761px) {
   .wrap { padding: 0 30px; }
   .canvas { grid-template-columns: minmax(0,.86fr) minmax(0,1.18fr); gap: 12px; }
@@ -145,6 +171,7 @@ button, a { touch-action: manipulation; }
   .life-overview { grid-template-columns: minmax(0,1fr); gap: 25px; }
   .life-heading { margin-bottom: 10px; }
   .life-heading h3 { font-size: 26px; }
+  .email-editor, .chat-info, .chat-feedback { margin-left: 0; }
   .site-footer { margin-top: 20px; gap: 8px; }
   .work-row time { font-size: 10px; }
 }
@@ -173,8 +200,8 @@ button, a { touch-action: manipulation; }
 
 :root { --paper:#fbfaf8; --ink:#303e54; --body:#465064; --muted:#6c6873; --line:#dedade; --tint:#f2ebee; --script:'Explora',Georgia,serif; }
 body { background-color:var(--paper); background-image:var(--tooth); }
-.site-header { border-bottom-color:transparent; background:var(--ink-rule) center bottom/100% 5px no-repeat; }
-.welcome,.section-head,.work-row,.pub,.site-footer,.joint-panel { border-top-color:transparent; background:var(--ink-rule) center top/100% 5px no-repeat; }
+.site-header, .chat-header { border-bottom-color:transparent; background:var(--ink-rule) center bottom/100% 5px no-repeat; }
+.welcome,.section-head,.work-row,.pub,.site-footer,.chat-composer,.joint-panel { border-top-color:transparent; background:var(--ink-rule) center top/100% 5px no-repeat; }
 .wordmark .mark { font-family:var(--script);font-style:normal;font-weight:400;font-size:27px;vertical-align:-2px; }
 .name-ink { position:relative; }
 .name-ink::after { content:'';position:absolute;left:3%;right:-4%;height:.28em;bottom:-.18em;background:var(--pen-swash) center/100% 100% no-repeat;pointer-events:none; }
@@ -190,8 +217,9 @@ body { background-color:var(--paper); background-image:var(--tooth); }
 .feed-intro { font:normal 22px/1.2 var(--script); }
 .map-frame { border:1px solid #cdc8ce; border-radius:2px 5px 3px 2px; background:#dae3e9;box-shadow:inset 0 0 0 3px #f9efdf; }
 .map-frame::after { content:'';pointer-events:none;position:absolute;inset:0;background-image:var(--tooth);mix-blend-mode:multiply;opacity:.50;box-shadow:inset 0 0 0 2px #fcfaf852; }
+.bubble { background:#eef0f3; }.bubble.outgoing {background:#f2e9ed;}
 .eyebrow,.section-no,.hint,.status,.pub-meta { letter-spacing:.065em; }
-.award svg { stroke-linecap:round;stroke-linejoin:round;filter:url(#quill); }
+.award svg,.send-btn svg,.visitor-avatar svg { stroke-linecap:round;stroke-linejoin:round;filter:url(#quill); }
 @media(max-width:760px) { .scene-svg .object-label { font-size:32px; }.scene-guide {font-size:clamp(17px,4.4vw,23px);top:0;}.name-ink::after {bottom:-.20em;}.chinese{margin-top:16px;}.life-heading h3{font-size:34px;} }
 
 
@@ -303,8 +331,7 @@ body { background-color:var(--paper); background-image:var(--tooth); }
 .tiny-links { row-gap: 5px; }
 .tiny-links .wechat-contact { white-space: nowrap; font-size: inherit; }
 .wechat-id { display: inline-block; color: var(--ink); font-family: var(--mono); font-size: .95em; user-select: all; -webkit-user-select: all; }
-.chat-contacts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; margin: 0 0 1.5rem; font-style: normal; }
-.chat-contacts a { display: inline-block; padding: 10px 0; color: var(--accent); font-size: 16px; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.chat-header .wechat-contact { display: block; width: fit-content; margin-top: 3px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 #wechat-dialog { width: min(360px,calc(100vw - 36px)); max-height: 92vh; max-height: 92dvh; padding: 14px 18px 16px; border: 1px solid #ccbece; border-radius: 9px; background: #fff; color: var(--ink); overflow: auto; box-shadow: 0 12px 48px #25203938; }
 #wechat-dialog::backdrop { background: rgba(29,30,46,.6); }
 .qr-heading { display: flex; align-items: center; justify-content: space-between; }
@@ -789,13 +816,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <span class="film-thumb"><img alt="" src="portfolio-assets/photo-14ea0a513f22.jpg"><span class="film-play" aria-hidden="true">▶</span><span class="film-time">0:52</span></span>
         </button></li></ol></section>
       </div></div></template>
-<template id="tpl-chat"><div class="content-inner">
-  <div class="section-head"><h2>Let's chat<em>.</em></h2></div>
-  <address class="chat-contacts">
-    <a href="mailto:yuyinyang25@m.fudan.edu.cn">yuyinyang25@m.fudan.edu.cn <span aria-hidden="true">↗</span></a>
-    <a href="#wechat-dialog" class="wechat-contact" aria-haspopup="dialog" aria-controls="wechat-dialog">WeChat <span aria-hidden="true">↗</span></a>
-  </address>
-</div></template>
+<template id="tpl-chat"><div class="content-inner"><div class="section-head"><h2>Let's chat<em>.</em></h2><span class="section-no">A NOTE TO MY INBOX</span></div><div class="chat-shell">
+<div class="chat-header"><span class="avatar" aria-hidden="true"></span><div><strong>Yuyin Yang</strong><small>Direct message · email delivery</small><a href="#wechat-dialog" class="wechat-contact" aria-haspopup="dialog" aria-controls="wechat-dialog">WeChat <span aria-hidden="true">↗</span></a></div></div>
+<div class="chat-thread" id="chat-thread"><div class="bubble">Hi! I'm happy to hear from you. Leave a little message and I'll get back to you by email.</div></div>
+<form id="chat-form"><div class="email-editor" id="email-editor" hidden><label for="visitor-email">Your email (so I can reply)</label><input type="email" id="visitor-email" name="email" autocomplete="email" placeholder="you@example.com" required><button type="button" id="email-save">Done</button></div>
+<div class="chat-composer"><button type="button" class="avatar visitor-avatar" id="visitor-avatar" aria-expanded="false" aria-controls="email-editor" aria-label="Set your email address" title="Click to set your email"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 20c0-5 3.5-7 8-7s8 2 8 7"/></svg></button><label class="sr-only" for="visitor-message">Message</label><textarea id="visitor-message" name="message" rows="1" maxlength="5000" placeholder="Write me a message…" required></textarea><button class="send-btn" id="send-btn" type="submit">Send <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 7 13l7 3 3 7L22 2Z"/></svg></button></div>
+<input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="chat-feedback" id="chat-feedback" role="status"></p><p class="chat-info" id="chat-info">Click your avatar to add a reply email. Your email and message are forwarded through <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>. No login required.</p></form></div></div></template>
 <dialog id="film-viewer" aria-labelledby="film-viewer-title">
   <div class="film-viewer-bar"><h3 id="film-viewer-title"></h3><button type="button" class="film-close" aria-label="Close video" autofocus>×</button></div>
   <video id="life-player" controls playsinline preload="none"></video>
@@ -803,7 +829,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="qr-heading"><h2 id="wechat-title">WeChat</h2><form method="dialog"><button autofocus aria-label="Close WeChat QR code">×</button></form></div>
   <img class="wechat-qr" src="portfolio-assets/photo-af0e10db7d46.jpg" width="888" height="907" alt="Scan this QR code in WeChat to add Evelyn Yang">
   <p class="qr-account">WeChat ID <bdi class="wechat-id">yyy0417_sh</bdi></p></dialog>
-<script defer src="portfolio-assets/portfolio-fda7fa548312.js"></script>
+<script defer src="portfolio-assets/portfolio-57a65cd4a5c7.js"></script>
 
 
 
