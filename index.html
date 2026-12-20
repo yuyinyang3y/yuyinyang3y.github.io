@@ -269,12 +269,12 @@ body { background-color:var(--paper); background-image:var(--tooth); }
   color: var(--ink); margin: 0 0 9px;
 }
 .illustrated-pub .authors { color: var(--body); font-size: .9rem; line-height: 1.5; }
-.illustrated-pub .authors b { color: var(--ink); font-weight: 650; }
-.illustrated-pub .equal-author, .illustrated-pub .equal-author b, .illustrated-pub .equal-note { color: #79558b; }
+.illustrated-pub .authors b, .illustrated-pub .authors strong { color: inherit; font-weight: 650; }
 .equal-author { white-space: nowrap; }
 .equal-author sup { font-size: .8em; line-height: 0; }
-.illustrated-pub .equal-note { margin: -2px 0 8px; font-size: 11px; }
-.illustrated-pub .pub-meta { font-size: .85rem; margin: 5px 0 9px; }
+.illustrated-pub .equal-note { margin: -2px 0 8px; font-size: 11px; color: var(--body); }
+.illustrated-pub .pub-meta { font-size: .85rem; margin: 5px 0 9px; text-transform: none; }
+.illustrated-pub .pub-meta time { text-transform: uppercase; }
 .illustrated-pub .pub-desc { max-width: 76ch; color: var(--body); line-height: 1.55; font-size: 1rem; }
 .illustrated-pub .pub-links { gap: 8px 21px; margin-top: 11px; }
 .illustrated-pub .pub-links a { font-size: .75rem; text-decoration: underline; text-decoration-color: #c1a9b5; text-underline-offset: 4px; padding: 3px 0; }
@@ -370,9 +370,34 @@ body { background-color:var(--paper); background-image:var(--tooth); }
   background: var(--ink-rule) left top / 100% 5px no-repeat;
   padding: clamp(26px, 3vw, 45px) 0 clamp(18px, 2.5vw, 38px);
 }
-.news > h2 {
+.news-heading {
+  display:flex; align-items:center; justify-content:space-between;
+  margin: 0 0 clamp(12px, 1.4vw, 20px);
+}
+.news-controls { display:flex; gap:8px; }
+.news-controls button {
+  width:34px; height:34px; display:grid; place-items:center; padding:0;
+  background:transparent; color:var(--deep); border:1px solid #c9b5c5; border-radius:50%;
+}
+.news-controls svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round; }
+.news-controls button:disabled { opacity:.36; cursor:default; }
+.news-controls button:enabled:hover { background:var(--tint); border-color:var(--accent); }
+#news-feed {
+  max-height:min(var(--feed-height, 12.5rem), 44vh);
+  overflow-y:auto; padding-right:clamp(8px, 1.4vw, 20px);
+  scrollbar-width:thin; scrollbar-color:#b79aab transparent;
+}
+#news-feed::-webkit-scrollbar {width:5px}
+#news-feed::-webkit-scrollbar-thumb {background:#b79aab; border-radius:4px}
+@media(min-width:701px) {
+  .news-year h3 {position:sticky; top:0; align-self:start; padding-top:6px}
+}
+@media(max-width:700px) {
+  .news-controls button {width:36px; height:36px}
+}
+.news-heading h2 {
   display: flex; align-items: baseline; gap: .35em;
-  margin: 0 0 clamp(15px, 2vw, 27px);
+  margin:0;
   font: 400 clamp(36px, 3.65vw, 54px)/1.05 var(--serif); letter-spacing: -.055em;
 }
 .news-slashes { color: var(--accent); font-size: .78em; letter-spacing: -.11em; }
@@ -581,10 +606,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
     <section id="news" class="news" aria-labelledby="news-title">
-  <h2 id="news-title"><span class="news-slashes" aria-hidden="true">//</span> News</h2>
+  <div class="news-heading">
+    <h2 id="news-title"><span class="news-slashes" aria-hidden="true">//</span> News</h2>
+    <div class="news-controls" aria-label="Scroll news" role="group" hidden>
+      <button type="button" aria-controls="news-feed" aria-label="Newer news" title="Newer news" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10l5-5 5 5M10 5v11"/></svg></button>
+      <button type="button" aria-controls="news-feed" aria-label="Older news" title="Older news"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10l5 5 5-5M10 15V4"/></svg></button>
+    </div>
+  </div>
+  <div id="news-feed" role="region" aria-labelledby="news-title" tabindex="0">
   <div class="news-year">
     <h3 id="news-2026">2026</h3>
     <ul aria-labelledby="news-2026">
+      <li><time datetime="2026-12-21">Dec 21</time><p><a href="https://yuyinyang3y.github.io/PLATO/"><strong>PLATO</strong></a> has been accepted at <strong>ICLR 2027</strong>!</p></li>
+
       <li><time datetime="2026-11-23">Nov 23</time><p><a href="https://x2robot.com/en/blog/wall-oss-1"><strong>WALL-OSS-1.0</strong></a> is released, achieving a <strong>55.1% zero-shot success rate across 312 unique tasks</strong>!</p></li>
       <li><time datetime="2026-09-18">Sep 18</time><p><a href="https://arxiv.org/abs/2609.21514"><strong>Skel-WAM</strong></a> is released, enabling human-to-robot manipulation skill transfer through a unified hand-skeleton interface!</p></li>
       <li><time datetime="2026-07-06">Jul 06</time><p><a href="https://internrobotics.github.io/internvla-a15.github.io/"><strong>InternVLA-A1.5</strong></a> is released, enabling real-time, future-aware robot manipulation with latent foresight and strong compositional generalization!</p></li>
@@ -599,6 +633,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <li><time datetime="2025-04-10">Apr 10</time><p><a href="https://yuyinyang3y.github.io/PPI/"><strong>PPI</strong></a> is accepted at <strong>RSS 2025 as Oral</strong>, introducing gripper keypose and object pointflow as interfaces for precise and generalizable bimanual manipulation!</p></li>
     </ul>
   </div>
+  </div>
 </section>
 
     <div class="content-area"><section id="content" aria-label="Selected section" class="content"></section>
@@ -608,39 +643,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <footer class="site-footer"><span>© <span id="year">2026</span> Yuyin Yang · Fudan University</span><a href="mailto:yuyinyang25@m.fudan.edu.cn">Get in touch ↗</a></footer>
 </div>
 <template id="tpl-home"></template>
-<template id="tpl-publication"><div class="content-inner"><div class="section-head"><h2>Research<em>.</em></h2></div><section class="research-group" aria-labelledby="selected-works"><h3 id="selected-works">Selected Works</h3><article class="pub illustrated-pub" data-study="wall">
+<template id="tpl-publication"><div class="content-inner"><div class="section-head"><h2>Research<em>.</em></h2></div><section class="research-group" aria-labelledby="selected-works"><h3 id="selected-works">Selected Works</h3>
+<article class="pub illustrated-pub" data-study="plato">
+      <div class="research-image"><a class="pub-figure" href="https://yuyinyang3y.github.io/PLATO/" target="_blank" rel="noopener" aria-label="Open the PLATO project page"><img src="portfolio-assets/plato-figure-1.png" alt="PLATO encodes multiple views as 128 scene tokens for perception and prediction." decoding="async"></a><span class="conference-ribbon">ICLR 2027</span></div>
+      <div class="pub-details"><h4 class="pub-title"><a href="https://yuyinyang3y.github.io/PLATO/" target="_blank" rel="noopener">PLATO: A Unified World-State Representation for VLA Perception and Prediction</a></h4>
+        <p class="authors"><b>Yuyin Yang</b>, Zherui Qiu, Junhao Cai, Ran Yu, Yihong Wu, Can Zhao, Yulong Zhang, Duo Han, Tong Wang, Qingwen Luo, Ruyi Gan, Hao Wang</p>
+        <div class="pub-meta"><time datetime="2026-12-21">DEC 21, 2026</time> · ICLR 2027</div>
+        <p class="pub-desc">PLATO turns multiple camera views into 128 tokens that describe a 3D scene. A vision-language-action model can use these tokens to guide precise movements and predict how its actions will change the scene.</p>
+        <div class="pub-links"><a href="https://yuyinyang3y.github.io/PLATO/" target="_blank" rel="noopener">Project</a><a href="https://yuyinyang3y.github.io/PLATO/PLATO.pdf" target="_blank" rel="noopener">Paper</a></div>
+      </div></article>
+<article class="pub illustrated-pub" data-study="wall">
       <div class="research-image"><a class="pub-figure" href="https://x2robot.com/en/blog/wall-oss-1" target="_blank" rel="noopener" aria-label="Open the project page for WALL-OSS-1.0: Understand More, Act Better"><img src="portfolio-assets/figure-bbf7c19ab30b.webp" alt="WALL-OSS-1.0 launch cover showing robot arms performing manipulation tasks across different workspaces." decoding="async"></a></div>
       <div class="pub-details"><h4 class="pub-title"><a href="https://x2robot.com/en/blog/wall-oss-1" target="_blank" rel="noopener">WALL-OSS-1.0: Understand More, Act Better</a></h4>
-        <p class="authors">X Square Robot Team (including <strong>Evelyn Yang</strong>)</p><div class="pub-meta"><time datetime="2026-11-23">Nov 23, 2026</time> · X Square Robot Blog</div><p class="pub-desc">A single pretrained vision-language-action policy follows instructions to use unfamiliar tools, coordinate both arms, and recover from errors without task-specific fine-tuning.</p>
+        <p class="authors">X Square Robot Team (including <strong>Evelyn Yang</strong>)</p><div class="pub-meta"><time datetime="2026-11-23">NOV 23, 2026</time> · X Square Robot Blog</div><p class="pub-desc">A single pretrained vision-language-action policy follows instructions to use unfamiliar tools, coordinate both arms, and recover from errors without task-specific fine-tuning.</p>
         <div class="pub-links"><a href="https://x2robot.com/en/blog/wall-oss-1" target="_blank" rel="noopener">Project</a><a href="https://github.com/X-Square-Robot/xinfer" target="_blank" rel="noopener">Inference code</a><a href="https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo-base" target="_blank" rel="noopener">Lite checkpoint</a></div>
       </div></article>
 <article class="pub illustrated-pub" data-study="vla15">
       <div class="research-image"><a class="pub-figure" href="https://sage-physicalai.github.io/internvla-a15.github.io/reference-assets/paper/teaser.png" target="_blank" rel="noopener" aria-label="View the original figure for InternVLA-A1.5: Unifying Understanding, Latent Foresight, and Action for Compositional Generalization"><img src="portfolio-assets/figure-8fffb4504954.webp" alt="InternVLA-A1.5 overview showing training data, model architecture, simulation benchmarks, and robot tasks." decoding="async"></a></div>
       <div class="pub-details"><h4 class="pub-title"><a href="https://sage-physicalai.github.io/internvla-a15.github.io/" target="_blank" rel="noopener">InternVLA-A1.5: Unifying Understanding, Latent Foresight, and Action for Compositional Generalization</a></h4>
-        <p class="authors"><span class="equal-author">Haoxiang Ma<sup>*</sup></span>, <span class="equal-author">Junhao Cai<sup>*</sup></span>, <span class="equal-author">Xiaoxu Xu<sup>*</sup></span>, <span class="equal-author">Hao Li<sup>*</sup></span>, <span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Yang Tian<sup>*</sup></span>, et al.</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2026-07-06">Jul 6, 2026</time> · arXiv v1</div><p class="pub-desc">During training, InternVLA-A1.5 learns a compact representation of what happens next. At inference, it predicts actions directly, including for unfamiliar combinations of instructions and objects.</p>
+        <p class="authors"><span class="equal-author">Haoxiang Ma<sup>*</sup></span>, <span class="equal-author">Junhao Cai<sup>*</sup></span>, <span class="equal-author">Xiaoxu Xu<sup>*</sup></span>, <span class="equal-author">Hao Li<sup>*</sup></span>, <span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Yang Tian<sup>*</sup></span>, et al.</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2026-07-06">JUL 6, 2026</time> · Under Review</div><p class="pub-desc">During training, InternVLA-A1.5 learns a compact representation of what happens next. At inference, it predicts actions directly, including for unfamiliar combinations of instructions and objects.</p>
         <div class="pub-links"><a href="https://sage-physicalai.github.io/internvla-a15.github.io/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2607.04988" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Sage-PhysicalAI/SageVLA-A-series/tree/internvla-a15" target="_blank" rel="noopener">Code</a></div>
       </div></article>
 <article class="pub illustrated-pub" data-study="data">
       <div class="research-image"><a class="pub-figure" href="https://arxiv.org/html/2511.16651v1#S0.F1" target="_blank" rel="noopener" aria-label="View the original figure for InternData-A1: Pioneering High-Fidelity Synthetic Data for Pre-training Generalist Policy"><img src="portfolio-assets/figure-38b8381a2890.webp" alt="Figure 1 of InternData-A1, a montage of simulated objects, manipulation tasks, and robot embodiments." decoding="async"></a><span class="conference-ribbon">CVPR 2026</span></div>
       <div class="pub-details"><h4 class="pub-title"><a href="https://sage-physicalai.github.io/interndata-a1.github.io/" target="_blank" rel="noopener">InternData-A1: Pioneering High-Fidelity Synthetic Data for Pre-training Generalist Policy</a></h4>
-        <p class="authors"><span class="equal-author">Yang Tian<sup>*</sup></span>, <span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Yiman Xie<sup>*</sup></span>, <span class="equal-author">Zetao Cai<sup>*</sup></span>, <span class="equal-author">Xu Shi<sup>*</sup></span>, et al.</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2025-11-20">Nov 20, 2025</time> · arXiv v1 · CVPR 2026</div><p class="pub-desc">A physics-based simulation pipeline generates over 630,000 trajectories across four robot embodiments and 70 tasks to pretrain manipulation policies.</p>
+        <p class="authors"><span class="equal-author">Yang Tian<sup>*</sup></span>, <span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Yiman Xie<sup>*</sup></span>, <span class="equal-author">Zetao Cai<sup>*</sup></span>, <span class="equal-author">Xu Shi<sup>*</sup></span>, et al.</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2025-11-20">NOV 20, 2025</time> · CVPR 2026</div><p class="pub-desc">A physics-based simulation pipeline generates over 630,000 trajectories across four robot embodiments and 70 tasks to pretrain manipulation policies.</p>
         <p class="award"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M9 12l-3 9 6-3 6 3-3-9"/></svg> EAI-100 Top 10 Dataset · 2026</p><div class="pub-links"><a href="https://sage-physicalai.github.io/interndata-a1.github.io/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2511.16651" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Sage-PhysicalAI/InternDataEngine" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/InternRobotics/InternData-A1" target="_blank" rel="noopener">Dataset</a></div>
       </div></article>
 <article class="pub illustrated-pub" data-study="ppi">
-      <div class="research-image"><a class="pub-figure" href="https://yuyinyang3y.github.io/PPI/static/images/ppi_teaser.png" target="_blank" rel="noopener" aria-label="View the original figure for Gripper Keypose and Object Pointflow as Interfaces for Bimanual Robotic Manipulation"><img src="portfolio-assets/figure-166143ccb2cf.webp" alt="PPI overview showing gripper keyposes and object pointflow during a two-arm plate-cleaning task." decoding="async"></a><span class="conference-ribbon">RSS 2025</span></div>
+      <div class="research-image"><a class="pub-figure" href="https://yuyinyang3y.github.io/PPI/static/images/ppi_teaser.png" target="_blank" rel="noopener" aria-label="View the original figure for Gripper Keypose and Object Pointflow as Interfaces for Bimanual Robotic Manipulation"><img src="portfolio-assets/figure-166143ccb2cf.webp" alt="PPI overview showing gripper keyposes and object pointflow during a two-arm plate-cleaning task." decoding="async"></a><span class="conference-ribbon">RSS 2025 (Oral)</span></div>
       <div class="pub-details"><h4 class="pub-title"><a href="https://yuyinyang3y.github.io/PPI/" target="_blank" rel="noopener">Gripper Keypose and Object Pointflow as Interfaces for Bimanual Robotic Manipulation</a></h4>
-        <p class="authors"><span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Zetao Cai<sup>*</sup></span>, Yang Tian, Jia Zeng, Jiangmiao Pang</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2025-04-24">Apr 24, 2025</time> · arXiv v1 · RSS 2025 · Oral</div><p class="pub-desc">PPI predicts where the grippers should go and how objects should move, then uses those predictions to guide continuous two-arm manipulation.</p>
+        <p class="authors"><span class="equal-author"><b>Yuyin Yang</b><sup>*</sup></span>, <span class="equal-author">Zetao Cai<sup>*</sup></span>, Yang Tian, Jia Zeng, Jiangmiao Pang</p><p class="equal-note">* Equal contribution.</p><div class="pub-meta"><time datetime="2025-04-24">APR 24, 2025</time> · RSS 2025 (Oral)</div><p class="pub-desc">PPI predicts where the grippers should go and how objects should move, then uses those predictions to guide continuous two-arm manipulation.</p>
         <div class="pub-links"><a href="https://yuyinyang3y.github.io/PPI/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2504.17784" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Sage-PhysicalAI/PPI" target="_blank" rel="noopener">Code</a></div>
       </div></article></section><section class="research-group" aria-labelledby="other-works"><h3 id="other-works">Other Publications</h3><article class="pub illustrated-pub" data-study="skel">
       <div class="research-image"><a class="pub-figure" href="https://healorcai.github.io/Skel-WAM/static/images/teaser.png" target="_blank" rel="noopener" aria-label="View the original figure for Skel-WAM: A Hand-Skeleton-Conditioned World Action Model for Human-to-Robot Manipulation Transfer"><img src="portfolio-assets/figure-9392efb9afde.webp" alt="Skel-WAM aligns human and robot demonstrations using a shared hand skeleton and compares their predicted motion." decoding="async"></a></div>
       <div class="pub-details"><h4 class="pub-title"><a href="https://healorcai.github.io/Skel-WAM/" target="_blank" rel="noopener">Skel-WAM: A Hand-Skeleton-Conditioned World Action Model for Human-to-Robot Manipulation Transfer</a></h4>
-        <p class="authors">Zetao Cai, Yaping Li, Yiqun Wang, Xinyu Zhan, <b>Yuyin Yang</b>, Haoxiang Ma, Kailin Li, Tao Lu, Jiangmiao Pang, Linning Xu, Dahua Lin</p><div class="pub-meta"><time datetime="2026-09-18">Sep 18, 2026</time> · arXiv v1</div><p class="pub-desc">Skel-WAM represents human and robot movements with a shared hand skeleton, so examples from human videos can teach robots new variations of a manipulation task.</p>
+        <p class="authors">Zetao Cai, Yaping Li, Yiqun Wang, Xinyu Zhan, <b>Yuyin Yang</b>, Haoxiang Ma, Kailin Li, Tao Lu, Jiangmiao Pang, Linning Xu, Dahua Lin</p><div class="pub-meta"><time datetime="2026-09-18">SEP 18, 2026</time> · Under Review</div><p class="pub-desc">Skel-WAM represents human and robot movements with a shared hand skeleton, so examples from human videos can teach robots new variations of a manipulation task.</p>
         <div class="pub-links"><a href="https://healorcai.github.io/Skel-WAM/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2609.21514" target="_blank" rel="noopener">Paper</a><a href="https://github.com/HealorCai/Skel-WAM" target="_blank" rel="noopener">Code</a></div>
       </div></article>
 <article class="pub illustrated-pub" data-study="vla">
       <div class="research-image"><a class="pub-figure" href="https://sage-physicalai.github.io/internvla-a1.github.io/imgs/teaser_InternVLA-A1.png" target="_blank" rel="noopener" aria-label="View the original figure for InternVLA-A1: Unifying Understanding, Generation and Action for Robotic Manipulation"><img src="portfolio-assets/figure-736447ae75bf.webp" alt="InternVLA-A1 connects human video, synthetic data, and real robot data to understanding, prediction, and action." decoding="async"></a></div>
       <div class="pub-details"><h4 class="pub-title"><a href="https://sage-physicalai.github.io/internvla-a1.github.io/" target="_blank" rel="noopener">InternVLA-A1: Unifying Understanding, Generation and Action for Robotic Manipulation</a></h4>
-        <p class="authors">InternVLA-A1 Team (including <b>Yuyin Yang</b>)</p><div class="pub-meta"><time datetime="2026-01-05">Jan 5, 2026</time> · arXiv v1</div><p class="pub-desc">InternVLA-A1 combines scene understanding, visual prediction, and action generation in a single policy for static tasks and moving objects.</p>
+        <p class="authors">InternVLA-A1 Team (including <b>Yuyin Yang</b>)</p><div class="pub-meta"><time datetime="2026-01-05">JAN 5, 2026</time> · arXiv</div><p class="pub-desc">InternVLA-A1 combines scene understanding, visual prediction, and action generation in a single policy for static tasks and moving objects.</p>
         <div class="pub-links"><a href="https://sage-physicalai.github.io/internvla-a1.github.io/" target="_blank" rel="noopener">Project</a><a href="https://arxiv.org/abs/2601.02456" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Sage-PhysicalAI/SageVLA-A-series/tree/InternVLA-A1" target="_blank" rel="noopener">Code</a></div>
       </div></article></section><div class="pub-links research-scholar"><a href="https://scholar.google.com/citations?user=0yB_bqEAAAAJ&amp;hl=en" target="_blank" rel="noopener">All publications on Google Scholar ↗</a></div></div></template>
 <template id="tpl-work"><div class="content-inner">
@@ -950,5 +994,55 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 
+<script>
+(() => {
+  const feed = document.getElementById('news-feed');
+  const controls = document.querySelector('.news-controls');
+  const [up, down] = controls.querySelectorAll('button');
+  const stories = [...feed.querySelectorAll('li')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function sync() {
+    const end = feed.scrollHeight - feed.clientHeight;
+    controls.hidden = end <= 1;
+    up.disabled = feed.scrollTop <= 1;
+    down.disabled = feed.scrollTop >= end - 1;
+  }
+  function fit() {
+    const count = innerWidth <= 700 ? 2 : innerWidth <= 1100 ? 3 : 4;
+    const last = stories[Math.min(count, stories.length) - 1];
+    const height = last.getBoundingClientRect().bottom - feed.getBoundingClientRect().top + feed.scrollTop;
+    feed.style.setProperty('--feed-height', Math.min(228, Math.ceil(height)) + 'px');
+    sync();
+  }
+  function move(direction) {
+    const y = feed.scrollTop + direction * feed.clientHeight;
+    const origin = feed.getBoundingClientRect().top - feed.scrollTop;
+    const stops = [0, ...Array.from(feed.querySelectorAll('.news-year, li'), el=>el.getBoundingClientRect().top-origin), feed.scrollHeight-feed.clientHeight];
+    // Keep the last partially visible story in view on narrow screens.
+    const next = stops.filter(n => (n-feed.scrollTop)*direction > 1 && (n-y)*direction <= 1)
+      .sort((a,b) => Math.abs(a-y)-Math.abs(b-y))[0] ?? y;
+    feed.scrollTo({top:next,behavior:reduced.matches?'instant':'smooth'});
+  }
+  up.onclick = () => move(-1);
+  down.onclick = () => move(1);
+  feed.addEventListener('scroll',sync,{passive:true});
+  // Keep gestures in the list independent of the robot shortcuts.
+  feed.addEventListener('wheel',e=>{
+    if(e.deltaY > 0 ? !down.disabled : !up.disabled) e.stopPropagation();
+  },{passive:true});
+  feed.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+  feed.addEventListener('touchmove',e=>e.stopPropagation(),{passive:true});
+  feed.addEventListener('keydown',e=>{
+    if(['ArrowUp','ArrowDown','Home','End','PageUp','PageDown',' '].includes(e.key))e.stopPropagation();
+  });
+  addEventListener('resize',fit);
+  if('ResizeObserver' in window) {
+    const observer=new ResizeObserver(fit);
+    feed.querySelectorAll('.news-year').forEach(year=>observer.observe(year));
+  }
+  document.fonts.ready.then(fit);
+  fit();
+})();
+</script>
 </body>
 </html>
