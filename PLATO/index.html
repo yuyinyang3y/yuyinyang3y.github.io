@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLATO — A Unified World-State Representation for VLA Perception and Prediction</title>
+<meta name="description" content="ICLR 2027. Explore how PLATO uses 128 scene tokens to connect what a robot sees with how its actions change the world.">
+<link rel="icon" type="image/png" href="assets/plato-mark.png"><link rel="preload" href="fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="assets/probes.js" defer></script><script src="site.js" defer></script><script src="scene.js" defer></script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.95a1.4 1.4 0 0 1 2.12-1.2l12 7.05a1.4 1.4 0 0 1 0 2.4l-12 7.05A1.4 1.4 0 0 1 6 19Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M5 2.5h9L19 8v13.5H5Z M14 3v5h4M8.5 12H15m-6.5 4H15"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M4 4v6h6m-6-1a9 9 0 1 1-.2 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M15 4h5v5M4 15v5h5m6 0h5v-5M4 9V4h5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M2 10c3-5 17-5 20 0 3 6-10 8-17 5m2-3-3 3 3 4"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+</svg>
+<header>
+<div class="wrap mast">
+<a class="brand" href="#home"><img src="assets/plato-mark.png" width="1121" height="1148" alt="">PLATO</a>
+<nav id="nav">
+<a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#insights">Insights</a><a href="#results">Results</a><a href="#authors">Authors</a>
+</nav>
+<div class="tools"><a class="cite" href="#citation"><span>BibTeX</span><svg><use href="#out"/></svg></a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg><use href="#bars"/></svg></button></div>
+</div>
+<div id="progress"></div></header>
+<main id="home">
+<div class="wide">
+<section class="wrap intro">
+<div class="cover">
+<p class="venue">ICLR 2027</p>
+<h1>PLATO</h1>
+<p class="title" lang="en">A Unified World-State Representation<br>for VLA Perception and Prediction</p>
+<p class="summary">Like shadows on a cave wall, images flatten a 3D world. PLATO encodes multiple views in 128 tokens so robots can perceive the scene and predict the effects of their actions.</p>
+<div class="actions">
+<a class="pill dark" href="PLATO.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg><span>Read paper</span><svg class="external"><use href="#out"/></svg></a>
+<span class="pill code-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6.5 1.5 12 7 17.5 M17 6.5l5.5 5.5L17 17.5 M14.2 3.5l-4.4 17"/></svg><span>Code coming soon</span></span>
+</div>
+</div>
+<figure class="art">
+<div class="frieze">
+<img src="assets/plato-cave.png" width="1576" height="998" fetchpriority="high" alt="In Plato’s cave, a mechanical arm raises a bird between a flame and a wall. A seated man points at its shadow.">
+<canvas id="sculpture" width="1576" height="998" role="slider" aria-label="Bird rotation" aria-describedby="dragHint" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" tabindex="0"></canvas>
+</div>
+<figcaption class="drag" id="dragHint"><em>Plato’s Allegory of the Cave</em><span><svg aria-hidden="true"><use href="#orbit"/></svg>Drag the bird to rotate it in 3D</span></figcaption>
+</figure>
+</section></div>
+<section class="wrap demos" aria-label="Real-world demonstrations">
+<div class="striphead"><span class="eyebrow"><i></i><span>Real-world demos</span></span><div class="rule"></div><button class="quiet" id="toggleReels"></button></div>
+<div id="reels"></div>
+</section>
+
+<article>
+<section id="motivation" class="chapter wrap">
+<div class="story">
+<div class="eyebrow"><b>01</b><span>Motivation</span></div>
+<h2>What gets lost in 2D?</h2>
+<p class="motivation-lead"><span>A 2D image does not directly tell a robot how far its gripper is from a target. A vision-language-action model (VLA) has to infer that distance. We found that uncertainty about 3D position makes VLAs less reliable during </span><a href="#precision">precise manipulation</a><span> and when </span><a href="#viewpoint">the camera viewpoint changes</a><span>.</span></p>
+</div>
+<div class="story example" id="precision">
+<h3>The tip looks aligned. Why does it miss?</h3>
+<p>One gripper holds the buckle while the other guides the cable tie through it. Even when the tip appears centered over the opening, a depth error of just 1–2 mm can make it slip past the edge.</p>
+</div>
+<div class="panel tie-study" id="threading">
+<div class="tie-heading"><span class="eyebrow">Cable-tie threading · ~30-minute runs</span><span class="fast-label">30× speed</span></div>
+<div class="pair-grid">
+<figure>
+<div class="clip"><video muted playsinline preload="metadata" src="media/tie-base.mp4" poster="media/tie-base.jpg" aria-label="π₀.₅ cable-tie threading"></video><span class="clip-end" hidden>Run complete</span></div>
+<figcaption><strong>π₀.₅</strong><span class="score"><span>Successes / attempts</span> <b>0 / 0</b></span></figcaption>
+<div class="attempts" aria-hidden="true"></div>
+</figure>
+<figure>
+<div class="clip"><video muted playsinline preload="metadata" src="media/tie.mp4" poster="media/tie.jpg" aria-label="π₀.₅ with PLATO supervision, cable-tie threading"></video><span class="clip-end" hidden>Run complete</span></div>
+<figcaption><strong>π₀.₅ + PLATO</strong><span class="score"><span>Successes / attempts</span> <b>0 / 0</b></span></figcaption>
+<div class="attempts" aria-hidden="true"></div>
+</figure>
+</div>
+<div id="tieControl"></div>
+<div class="tie-meta"><span><span>Elapsed in run</span> <b id="originalClock">0:00</b></span><div class="key"><span><i></i><span>Success</span></span><span><i></i><span>Miss</span></span></div></div>
+</div>
+<div class="caption"><span>The counters cover these recordings only. π₀.₅ succeeded on 9 of 15 attempts in 29:42. With PLATO, it succeeded on 29 of 30 in 26:38. The shorter clip holds its final frame.</span><a href="PLATO.pdf#page=22" target="_blank" rel="noopener">Table 13 ↗</a></div>
+<div class="story">
+<p>PLATO supervision trains the policy to predict how its actions will change the scene. In the full evaluation under standard conditions, π₀.₅ succeeded on 19 of 30 attempts. With PLATO supervision, it succeeded on 29 of 30.</p>
+</div>
+<div class="story mid example" id="viewpoint">
+<h3>The same stem looks different from a new angle.</h3>
+<p>Moving the camera shifts the stem in the image while the physical grasp point stays put. When we changed only the camera height and pitch, π₀.₅ often closed its gripper too high. Its success rate on the full flower insertion task fell from 80% to 26.67%.</p>
+</div>
+<div class="paired panel">
+<div class="pair-grid">
+<figure><video src="media/miss.mp4" poster="media/miss.jpg" muted playsinline preload="metadata"></video><figcaption><span>Without PLATO context</span><span class="bad">Missed grasp</span></figcaption></figure>
+<figure><video src="media/grasp.mp4" poster="media/grasp.jpg" muted playsinline preload="metadata"></video><figcaption><span>With PLATO context</span><span class="good">Stem lifted</span></figcaption></figure>
+</div>
+<div id="compareControl"></div>
+</div>
+<div class="caption"><span>Two separate trials under a shifted viewpoint. Watch the height of the gripper as it closes around the stem.</span><a href="PLATO.pdf#page=7" target="_blank">§ 4.2 ↗</a></div>
+<div class="story">
+<p>Under the new viewpoint, π₀.₅ with PLATO supervision completed the task in 53.33% of trials. Giving the policy PLATO’s current scene representation as additional context raised success to 93.33%.</p>
+</div>
+<div class="story">
+<blockquote>Can we tokenize the 3D world into a fourth “vocabulary” alongside vision, language, and action? Could a VLA then learn 3D world dynamics from data by conditioning on current state tokens or predicting future ones?</blockquote>
+</div>
+</section>
+
+<section id="method" class="chapter wrap">
+<div class="story">
+<div class="eyebrow"><b>02</b><span>Method</span></div>
+<h2>One world state, two roles.</h2>
+<p>PLATO uses 128 learned queries to read VGGT-Ω features from head and wrist cameras. Each scene slot can stay continuous or take a discrete ID from a vocabulary of 16,384 codes. The VLA can then learn how the scene will change by predicting the next token.</p>
+</div>
+<div class="panel mechanism">
+<div class="tabs" id="roles"></div>
+<div id="flow"></div>
+<div class="explain" id="roleText" aria-live="polite"></div>
+<p class="schematic">Both roles use the same frozen tokenizer. Each square stands for one scene slot. Colors are illustrative.</p>
+</div>
+<div class="story mid">
+<h3>What do the tokens retain?</h3>
+<p>Depth and 3D point maps teach the tokenizer where things are. DINO features help it preserve what they are. Forward dynamics predicts scene changes from robot motion. Inverse dynamics uses the scene before and after a motion, along with the current robot state, to infer the next robot state.</p>
+</div>
+<div class="panel prediction">
+<div class="toolbar"><div class="tabs" id="predTasks"></div><div id="camBtns" class="tabs mini"></div></div>
+<div class="predrow">
+<figure><div class="window"><video id="atlas" src="media/pred-flower.mp4" poster="media/pred-flower.jpg" muted playsinline preload="metadata"></video></div><figcaption><span>Observed RGB</span><em>t</em></figcaption></figure>
+<figure><canvas width="336" height="200"></canvas><figcaption><span>Predicted depth</span><em>t + 16</em></figcaption></figure>
+<figure><canvas width="336" height="200"></canvas><figcaption><span>Predicted XYZ</span><em>t + 16</em></figcaption></figure>
+</div>
+<div id="predControl"></div>
+</div>
+<div class="caption"><span>Switch tasks or cameras, then scrub the clip. Both color maps are decoded from tokens predicted 16 model steps ahead of the RGB input.</span><span id="speedNote"></span></div>
+<div class="panel compactness">
+<a class="bubble-plot" href="PLATO.pdf#page=8" target="_blank" rel="noopener">
+<img loading="lazy" src="assets/figure-5a.png" width="1664" height="960" alt="Figure 5a. PLATO has the smallest bubble and the lowest depth error. V-JEPA 2.1 has the lowest instruction-matching error.">
+</a>
+<div class="probes">
+<p>With just 128 tokens, PLATO achieves the lowest depth error and 98.77% instruction-matching accuracy on RoboTwin.</p>
+<table aria-label="Frozen representation probes">
+<thead><tr><th>Model</th><th>Tokens × dim.</th><th>AbsRel ↓</th><th>Accuracy ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">VGGT-Ω</th><td>252 × 2048</td><td>0.0446</td><td>86.43%</td></tr>
+<tr><th scope="row">DINOv3</th><td>196 × 1280</td><td>0.0475</td><td>99.57%</td></tr>
+<tr><th scope="row">SigLIP2</th><td>256 × 1152</td><td>0.0447</td><td>99.57%</td></tr>
+<tr><th scope="row">V-JEPA 2.1</th><td>576 × 1024</td><td>0.0411</td><td><strong>99.60%</strong></td></tr>
+<tr><th scope="row">PLATO</th><td>128 × 1024</td><td><strong>0.0337</strong></td><td>98.77%</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="caption"><span>Farther left means lower depth error. Lower bubbles mean fewer instruction mismatches. Area scales with token count × feature dimension. Table values are means over three seeds.</span><a href="PLATO.pdf#page=8" target="_blank">Figure 5 ↗</a></div>
+</section>
+
+<section id="insights" class="chapter wrap">
+<div class="story">
+<div class="eyebrow"><b>03</b><span>Insights</span></div>
+<h2>What changes inside the VLA?</h2>
+<p class="insights-lead">Beyond improving task performance, PLATO reshapes the representations a VLA learns from robot data. Providing the current world state as input makes <a href="#view-consistency">RGB embeddings more consistent across viewpoints</a>. Predicting future world states makes <a href="#geometry">3D geometry more accessible to linear probes</a>.</p>
+</div>
+<div class="panel insight" id="view-consistency">
+<div class="tabs" id="checkpoints"></div>
+<div class="study">
+<div class="scatter">
+<div class="key"><span><i></i><span>Training view</span></span><span><i></i><span>Shifted view</span></span></div>
+<svg id="points" viewBox="0 0 500 306" role="img" aria-label="t-SNE of RGB features for 82 progress-matched pairs"></svg>
+</div>
+<div class="readout">
+<div class="views"><img src="assets/view1.jpg" alt="Training viewpoint"><img src="assets/view2.jpg" alt="Shifted viewpoint"></div>
+<div class="eyebrow">Shifted view · Flower insertion</div>
+<div class="numbers"><strong id="success"></strong><span id="trials"></span></div>
+<div id="takeaway" aria-live="polite"></div><div class="sil"><span>RGB silhouette score ↓</span> <b id="silhouette"></b></div>
+</div>
+</div>
+</div>
+<div class="caption"><span>Switch checkpoints to compare 82 pairs of views matched by task progress. We use only the VLA’s RGB tokens, excluding PLATO tokens. PCA and t-SNE are fit separately for each checkpoint. A lower silhouette score means less separation by camera in the original features.</span><a href="PLATO.pdf#page=8" target="_blank">Fig. 4 ↗</a></div>
+<div class="story mid" id="geometry">
+<h3>Predicting the future sharpens geometry.</h3>
+<p>With supervision alone, the deployed robot runs without the PLATO tokenizer. Given identical RGB images, matched linear probes recover depth and surface normals more accurately from the frozen supervised model at every tested layer on all three benchmarks.</p>
+</div>
+<div class="panel geo"><div class="toolbar"><div class="tabs" id="probeTasks"></div><div class="key"><span><i></i><span>Actions only</span></span><span><i></i><span>+ Supervision</span></span></div></div><div id="geoChart"></div></div>
+<div class="caption"><span>Errors averaged over six feature levels. Each pair is scaled to its action-only baseline. Lower is better.</span><a href="PLATO.pdf#page=7" target="_blank">Table 3 ↗</a></div>
+</section>
+
+<section id="results" class="chapter wrap">
+<div class="story"><div class="eyebrow"><b>04</b><span>Results</span></div>
+<h2>Gains across test conditions</h2>
+<p>Across four real-world tasks, future-state supervision raised average success by 11.7 percentage points in nominal settings and 25.4 under perturbations. All four tasks were held out of tokenizer training.</p></div>
+<div class="panel outcomes"><div class="toolbar"><div class="tabs" id="resultSets"></div><div class="key"><span><i></i><span id="baseName"></span></span><span><i></i><span>+ Supervision</span></span></div></div><div id="resultsChart"></div></div>
+<div class="caption"><span id="resultNote"></span><a id="resultLink" href="PLATO.pdf#page=22" target="_blank"></a></div>
+</section>
+</article>
+
+<footer>
+<div class="wrap foot" id="authors">
+<div><h3>Authors</h3><p class="byline"><span>Yuyin Yang<sup>1,5</sup></span>, <span>Zherui Qiu<sup>2,5</sup></span>, <span>Junhao Cai<sup>5</sup></span>, <span>Ran Yu<sup>5</sup></span>, <span>Yihong Wu<sup>5</sup></span>, <span>Can Zhao<sup>3,5</sup></span>, <span>Yulong Zhang<sup>4,5</sup></span>, <span>Duo Han<sup>5</sup></span>, <span>Tong Wang<sup>5</sup></span>, <span>Qingwen Luo<sup>5</sup></span>, <span>Ruyi Gan<sup>5,†</sup></span>, <span>Hao Wang<sup>5,†</sup></span></p>
+<p class="aff"><sup>1</sup> Fudan University<br><sup>2</sup> University of Science and Technology of China<br><sup>3</sup> Shanghai Jiao Tong University<br><sup>4</sup> Peking University<br><sup>5</sup> X Square Robot<br><sup>†</sup> <span>Corresponding authors</span></p>
+<a class="paperlink" href="PLATO.pdf" target="_blank"><svg><use href="#doc"/></svg> <span>ICLR 2027 paper</span> · PDF ↗</a></div>
+<div id="citation"><div class="toolbar"><h3>BibTeX</h3><button class="quiet" id="copy"><svg><use href="#copyIcon"/></svg><span>Copy</span></button></div>
+<pre id="bib">@inproceedings{yang2027plato,
+  title = {{PLATO}: A Unified World-State Representation for {VLA} Perception and Prediction},
+  author = {Yang, Yuyin and Qiu, Zherui and Cai, Junhao and Yu, Ran and Wu, Yihong and Zhao, Can and Zhang, Yulong and Han, Duo and Wang, Tong and Luo, Qingwen and Gan, Ruyi and Wang, Hao},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027}
+}</pre></div>
+</div>
+<div class="wrap end"><a href="#home" class="brand"><img src="assets/plato-mark.png" width="1121" height="1148" alt="">PLATO</a><a href="#home"><span>Back to top</span> ↑</a></div>
+</footer>
+</main>
+<dialog id="cinema" aria-labelledby="filmTitle"><div class="toolbar"><h3 id="filmTitle"></h3><button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button></div><video id="film" playsinline controls preload="none"></video><div class="filmfoot"><div id="queue" class="tabs"></div><div id="filmNote"></div></div></dialog>
+</body></html>
