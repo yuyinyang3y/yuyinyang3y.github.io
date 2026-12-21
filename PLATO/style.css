@@ -48,7 +48,8 @@ h1{font-size:clamp(113px,10.8vw,158px);font-weight:425;letter-spacing:-.032em;li
 .summary{text-wrap:pretty;font-size:clamp(16px,1.28vw,18.5px);line-height:1.6;color:#55515b;max-width:min(95%,545px);margin:23px 0 29px;letter-spacing:-.012em}
 .actions{gap:13px}
 .pill{white-space:nowrap;gap:9px;justify-content:center;border-radius:32px;height:48px;font-size:15px;font-weight:550;padding:0 21px;border:1px solid #bcb8b8;appearance:none}
-.code-soon{color:#645f6c;cursor:default;border-color:#d4cfd6;white-space:nowrap}.code-soon svg{color:var(--purple)}
+.code-link{color:var(--purple);border-color:var(--soft)}
+.code-link:hover{background:var(--lav-pale);border-color:var(--purple)}
 .pill .external{width:15px;margin-left:1px}
 .dark{background:var(--purple);color:white;border-color:var(--purple)}
 .dark:hover{color:white;border-color:var(--purple-deep);background:var(--purple-deep)}
