@@ -245,7 +245,7 @@ tabs('#resultSets',()=>['Randomized','Nominal','Simulation'],0,i=>{
  text('#baseName',sim?'Actions only':'π₀.₅');
  text('#resultNote',sim?'Matched pretraining for 70k steps, followed by action-only post-training. Differences are in percentage points.':'π₀.₅ post-trained for 20k steps. Counts show complete successes per trial set. Gains use unrounded trial rates, in percentage points.');
  text('#resultLink',sim?'Table 1(b) ↗':'Table 13 ↗');
- $('#resultLink').href='PLATO.pdf#page='+(sim?6:22);
+ $('#resultLink').href='https://arxiv.org/pdf/2612.34276#page='+(sim?6:22);
 });
 const menu=$('.menu');
 function closeMenu(){menu.setAttribute('aria-expanded','false');$('#nav').classList.remove('open')}

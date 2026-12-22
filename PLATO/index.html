@@ -39,7 +39,7 @@
 <p class="title" lang="en">A Unified World-State Representation<br>for VLA Perception and Prediction</p>
 <p class="summary">Like shadows on a cave wall, images flatten a 3D world. PLATO encodes multiple views in 128 tokens so robots can perceive the scene and predict the effects of their actions.</p>
 <div class="actions">
-<a class="pill dark" href="PLATO.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg><span>Read paper</span><svg class="external"><use href="#out"/></svg></a>
+<a class="pill dark" href="https://arxiv.org/pdf/2612.34276" target="_blank" rel="noopener"><svg><use href="#doc"/></svg><span>Read paper</span><svg class="external"><use href="#out"/></svg></a>
 <a class="pill code-link" href="https://github.com/yuyinyang3y/PLATO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6.5 1.5 12 7 17.5 M17 6.5l5.5 5.5L17 17.5 M14.2 3.5l-4.4 17"/></svg><span>Code</span><svg class="external" aria-hidden="true"><use href="#out"/></svg></a>
 </div>
 </div>
@@ -84,7 +84,7 @@
 <div id="tieControl"></div>
 <div class="tie-meta"><span><span>Elapsed in run</span> <b id="originalClock">0:00</b></span><div class="key"><span><i></i><span>Success</span></span><span><i></i><span>Miss</span></span></div></div>
 </div>
-<div class="caption"><span>The counters cover these recordings only. π₀.₅ succeeded on 9 of 15 attempts in 29:42. With PLATO, it succeeded on 29 of 30 in 26:38. The shorter clip holds its final frame.</span><a href="PLATO.pdf#page=22" target="_blank" rel="noopener">Table 13 ↗</a></div>
+<div class="caption"><span>The counters cover these recordings only. π₀.₅ succeeded on 9 of 15 attempts in 29:42. With PLATO, it succeeded on 29 of 30 in 26:38. The shorter clip holds its final frame.</span><a href="https://arxiv.org/pdf/2612.34276#page=22" target="_blank" rel="noopener">Table 13 ↗</a></div>
 <div class="story">
 <p>PLATO supervision trains the policy to predict how its actions will change the scene. In the full evaluation under standard conditions, π₀.₅ succeeded on 19 of 30 attempts. With PLATO supervision, it succeeded on 29 of 30.</p>
 </div>
@@ -99,7 +99,7 @@
 </div>
 <div id="compareControl"></div>
 </div>
-<div class="caption"><span>Two separate trials under a shifted viewpoint. Watch the height of the gripper as it closes around the stem.</span><a href="PLATO.pdf#page=7" target="_blank">§ 4.2 ↗</a></div>
+<div class="caption"><span>Two separate trials under a shifted viewpoint. Watch the height of the gripper as it closes around the stem.</span><a href="https://arxiv.org/pdf/2612.34276#page=7" target="_blank">§ 4.2 ↗</a></div>
 <div class="story">
 <p>Under the new viewpoint, π₀.₅ with PLATO supervision completed the task in 53.33% of trials. Giving the policy PLATO’s current scene representation as additional context raised success to 93.33%.</p>
 </div>
@@ -135,7 +135,7 @@
 </div>
 <div class="caption"><span>Switch tasks or cameras, then scrub the clip. Both color maps are decoded from tokens predicted 16 model steps ahead of the RGB input.</span><span id="speedNote"></span></div>
 <div class="panel compactness">
-<a class="bubble-plot" href="PLATO.pdf#page=8" target="_blank" rel="noopener">
+<a class="bubble-plot" href="https://arxiv.org/pdf/2612.34276#page=8" target="_blank" rel="noopener">
 <img loading="lazy" src="assets/figure-5a.png" width="1664" height="960" alt="Figure 5a. PLATO has the smallest bubble and the lowest depth error. V-JEPA 2.1 has the lowest instruction-matching error.">
 </a>
 <div class="probes">
@@ -151,7 +151,7 @@
 </tbody></table>
 </div>
 </div>
-<div class="caption"><span>Farther left means lower depth error. Lower bubbles mean fewer instruction mismatches. Area scales with token count × feature dimension. Table values are means over three seeds.</span><a href="PLATO.pdf#page=8" target="_blank">Figure 5 ↗</a></div>
+<div class="caption"><span>Farther left means lower depth error. Lower bubbles mean fewer instruction mismatches. Area scales with token count × feature dimension. Table values are means over three seeds.</span><a href="https://arxiv.org/pdf/2612.34276#page=8" target="_blank">Figure 5 ↗</a></div>
 </section>
 
 <section id="insights" class="chapter wrap">
@@ -175,13 +175,13 @@
 </div>
 </div>
 </div>
-<div class="caption"><span>Switch checkpoints to compare 82 pairs of views matched by task progress. We use only the VLA’s RGB tokens, excluding PLATO tokens. PCA and t-SNE are fit separately for each checkpoint. A lower silhouette score means less separation by camera in the original features.</span><a href="PLATO.pdf#page=8" target="_blank">Fig. 4 ↗</a></div>
+<div class="caption"><span>Switch checkpoints to compare 82 pairs of views matched by task progress. We use only the VLA’s RGB tokens, excluding PLATO tokens. PCA and t-SNE are fit separately for each checkpoint. A lower silhouette score means less separation by camera in the original features.</span><a href="https://arxiv.org/pdf/2612.34276#page=8" target="_blank">Fig. 4 ↗</a></div>
 <div class="story mid" id="geometry">
 <h3>Predicting the future sharpens geometry.</h3>
 <p>With supervision alone, the deployed robot runs without the PLATO tokenizer. Given identical RGB images, matched linear probes recover depth and surface normals more accurately from the frozen supervised model at every tested layer on all three benchmarks.</p>
 </div>
 <div class="panel geo"><div class="toolbar"><div class="tabs" id="probeTasks"></div><div class="key"><span><i></i><span>Actions only</span></span><span><i></i><span>+ Supervision</span></span></div></div><div id="geoChart"></div></div>
-<div class="caption"><span>Errors averaged over six feature levels. Each pair is scaled to its action-only baseline. Lower is better.</span><a href="PLATO.pdf#page=7" target="_blank">Table 3 ↗</a></div>
+<div class="caption"><span>Errors averaged over six feature levels. Each pair is scaled to its action-only baseline. Lower is better.</span><a href="https://arxiv.org/pdf/2612.34276#page=7" target="_blank">Table 3 ↗</a></div>
 </section>
 
 <section id="results" class="chapter wrap">
@@ -189,7 +189,7 @@
 <h2>Gains across test conditions</h2>
 <p>Across four real-world tasks, future-state supervision raised average success by 11.7 percentage points in nominal settings and 25.4 under perturbations. All four tasks were held out of tokenizer training.</p></div>
 <div class="panel outcomes"><div class="toolbar"><div class="tabs" id="resultSets"></div><div class="key"><span><i></i><span id="baseName"></span></span><span><i></i><span>+ Supervision</span></span></div></div><div id="resultsChart"></div></div>
-<div class="caption"><span id="resultNote"></span><a id="resultLink" href="PLATO.pdf#page=22" target="_blank"></a></div>
+<div class="caption"><span id="resultNote"></span><a id="resultLink" href="https://arxiv.org/pdf/2612.34276#page=22" target="_blank"></a></div>
 </section>
 </article>
 
@@ -197,7 +197,7 @@
 <div class="wrap foot" id="authors">
 <div><h3>Authors</h3><p class="byline"><span>Yuyin Yang<sup>1,5</sup></span>, <span>Zherui Qiu<sup>2,5</sup></span>, <span>Junhao Cai<sup>5</sup></span>, <span>Ran Yu<sup>5</sup></span>, <span>Yihong Wu<sup>5</sup></span>, <span>Can Zhao<sup>3,5</sup></span>, <span>Yulong Zhang<sup>4,5</sup></span>, <span>Duo Han<sup>5</sup></span>, <span>Tong Wang<sup>5</sup></span>, <span>Qingwen Luo<sup>5</sup></span>, <span>Ruyi Gan<sup>5,†</sup></span>, <span>Hao Wang<sup>5,†</sup></span></p>
 <p class="aff"><sup>1</sup> Fudan University<br><sup>2</sup> University of Science and Technology of China<br><sup>3</sup> Shanghai Jiao Tong University<br><sup>4</sup> Peking University<br><sup>5</sup> X Square Robot<br><sup>†</sup> <span>Corresponding authors</span></p>
-<a class="paperlink" href="PLATO.pdf" target="_blank"><svg><use href="#doc"/></svg> <span>ICLR 2027 paper</span> · PDF ↗</a></div>
+<a class="paperlink" href="https://arxiv.org/pdf/2612.34276" target="_blank"><svg><use href="#doc"/></svg> <span>ICLR 2027 paper</span> · PDF ↗</a></div>
 <div id="citation"><div class="toolbar"><h3>BibTeX</h3><button class="quiet" id="copy"><svg><use href="#copyIcon"/></svg><span>Copy</span></button></div>
 <pre id="bib">@inproceedings{yang2027plato,
   title = {{PLATO}: A Unified World-State Representation for {VLA} Perception and Prediction},
